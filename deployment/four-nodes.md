@@ -55,6 +55,8 @@ bash Docs/deployment/tools/01-checkout.sh /root/lab/src
 bash Docs/deployment/tools/02-check.sh before
 ```
 
+若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/102f0ab5cab33f4c0c2e2a334524ef61842acd2e)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
+
 [下载工具](tools/01-checkout.sh)按 [versions.lock](versions.lock) 获取七个组件的完整提交号并核验 HEAD，使用 detached HEAD。Docs 行仅记录验收时阅读的文档版本。组件指南中下载到上述已有目录的 git clone 行跳过，继续执行配置和构建步骤。独立构建机仍需准备源码，见第 7 节。
 
 在每台计算节点执行下列命令，私下将输出分别保存到 M 的 /root/lab/inventory/c1、c2、c3。另存已有用户的 id、代表文件的 stat 和 sha256sum 结果，便于接入后复核。不要将清单提交到 Git。
@@ -71,7 +73,7 @@ for n in c1 c2 c3; do test -s "/root/lab/inventory/$n" || echo "missing $n"; don
 
 ## 3. SSO
 
-在 M 的同一 root 终端按 [SSO 第 1 至 3 节](https://github.com/adm-cube-infra/SSO/blob/efa495d77288250532a0cd762a4169ab613e84c8/Deploy.md) 依次写入 site、渲染配置、初始化数据库、安装登录主题、配置 LDAPS。断线后进入 /root/lab 并执行 `source ./site`，先检查已有文件和容器，避免重复生成密钥。
+在 M 的同一 root 终端按 [SSO 第 1 至 3 节](https://github.com/adm-cube-infra/SSO/blob/9d44a7b81fa0747a53663526b4c14946b7adf85f/Deploy.md) 依次写入 site、渲染配置、初始化数据库、安装登录主题、配置 LDAPS。断线后进入 /root/lab 并执行 `source ./site`，先检查已有文件和容器，避免重复生成密钥。
 
 - 等待数据库迁移完成，用独立浏览器打开 https://id-demo.internal.example.org/if/admin/ ，确认 akadmin 登录后能进入原生管理后台。
 - 使用指南给出的信任链与目录只读凭据做 LDAPS 查询，确认能读到 akadmin。若失败，检查 ID 名称、端口 636、内部 CA 及 LDAP 容器日志。
@@ -79,7 +81,7 @@ for n in c1 c2 c3; do test -s "/root/lab/inventory/$n" || echo "missing $n"; don
 
 ## 4. Portal
 
-在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/89827912510b5a8de6db213257b418a8102ecb3e/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
+在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/4239052af3088c980fae4aabf1ce814f21d82c59/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
 
 ```bash
 bash /root/Docs/deployment/tools/02-check.sh portal
@@ -111,7 +113,7 @@ Web 站点统一先在 **应用管理** 登记内网 HTTPS 地址，将 **接入
 
 ![登记台账应用并选择计算节点范围](images/web.png)
 
-按 [Usage 第 1 至 6 节](https://github.com/adm-cube-infra/Usage/blob/6f75fe3d20e2cf365fc1da3e0664deaa5247d034/Deploy.md) 操作。使用 cube-main。登记时选所需节点，勾选全部计算节点会覆盖后续新增节点。
+按 [Usage 第 1 至 6 节](https://github.com/adm-cube-infra/Usage/blob/99a38066f9d6f9880ce179f03b8919ec4e96a5c7/Deploy.md) 操作。使用 cube-main。登记时选所需节点，勾选全部计算节点会覆盖后续新增节点。
 
 1. 在 M 初始化数据库和 Web，运行 `bash /root/Docs/deployment/tools/02-check.sh usage`，核对 MySQL 实际卷及挂载盘。参考路径为 /var/lib/adm-accounting/mysql。
 2. 已有节点时填写实际节点 ID、地址和预留组号。逐台交换采集公钥和独立凭据，配置转发和采集服务。没有节点时按指南空载启动，跳过空清单生成。

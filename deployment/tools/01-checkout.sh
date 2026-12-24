@@ -3,7 +3,7 @@
 set -euo pipefail
 lock=$(dirname -- "$0")/../versions.lock
 if (( $# < 1 )); then
-  echo "usage: $0 NEW_DIRECTORY [SSO Portal Compute Usage AI Ayakaleaf BMC]" >&2
+  echo "usage: $0 NEW_DIRECTORY [SSO Portal Compute Usage AI Ayakaleaf BMC Toolkit]" >&2
   exit 2
 fi
 dest=$1
@@ -11,7 +11,7 @@ shift
 if (( $# == 0 )); then set -- SSO Portal Compute Usage AI Ayakaleaf BMC; fi
 for repo in "$@"; do
   case "$repo" in
-    SSO|Portal|Compute|Usage|AI|Ayakaleaf|BMC) ;;
+    SSO|Portal|Compute|Usage|AI|Ayakaleaf|BMC|Toolkit) ;;
     *) echo "Unknown component: $repo" >&2; exit 2 ;;
   esac
 done
@@ -25,6 +25,6 @@ for repo in "$@"; do
   git -C "$dir" fetch -q --depth=1 origin "$rev"
   git -C "$dir" checkout -q --detach FETCH_HEAD
   test "$(git -C "$dir" rev-parse HEAD)" = "$rev"
-  test -s "$dir/Deploy.md"
+  if [[ $repo == Toolkit ]]; then test -x "$dir/bin/up"; else test -s "$dir/Deploy.md"; fi
   printf '%s %s\n' "$repo" "$rev"
 done

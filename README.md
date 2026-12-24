@@ -1,6 +1,6 @@
 # ADM Cube 平台文档
 
-[GHCR 镜像发布与回滚](deployment/ghcr.md) · [双架构镜像锁](deployment/images.lock)
+[Toolkit 统一部署](deployment/toolkit.md) · [双架构部署实测](validation/toolkit.md) · [GHCR 镜像发布与回滚](deployment/ghcr.md) · [双架构镜像锁](deployment/images.lock)
 
 [换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点部署](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [独立部署结果](validation/operations.md) · [开发待办](TODO.md)
 
@@ -12,7 +12,7 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 
 | 目标 | 阅读顺序 |
 |---|---|
-| 首次搭建 | [选择模块](deployment/README.md) → [四节点图文手册](deployment/four-nodes.md) → [逐项验收](validation/checklist.md) |
+| 首次搭建 | [选择模块](deployment/README.md) → [Toolkit](deployment/toolkit.md) 或 [手工部署](deployment/four-nodes.md) → [逐项验收](validation/checklist.md) |
 | 复现已验证版本 | [提交清单](deployment/versions.lock) · [下载工具](deployment/tools/01-checkout.sh) · [从 Git 独立部署结果](validation/operations.md) |
 | 中断后继续 | [首装排查](operations/installation.md) · [本机只读检查](deployment/tools/02-check.sh) |
 | 评估存量账号迁移 | [历史迁移及撤权回归](validation/internal-regression.md) · [身份关联](superadmin-guide/identity-mapping.md) |
@@ -34,6 +34,7 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 | 组件 | 用途 | 指南 |
 |---|---|---|
 | [SSO](https://github.com/adm-cube-infra/SSO/tree/main) | Cube ID 统一认证、LDAP 和登录主题 | [Deploy.md](https://github.com/adm-cube-infra/SSO/blob/main/Deploy.md) |
+| [Toolkit](https://github.com/adm-cube-infra/Toolkit) | 按实例部署、备份和卸载 | [管理端](https://github.com/adm-cube-infra/Toolkit/blob/main/Management.md) · [业务机](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md) · [计算节点](https://github.com/adm-cube-infra/Toolkit/blob/main/Compute.md) |
 | [Portal](https://github.com/adm-cube-infra/Portal/tree/main) | 个人中心、授权、身份关联与策略分发 | [Deploy.md](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md) |
 | [Compute](https://github.com/adm-cube-infra/Compute/tree/main) | 计算节点接入、SSH 与 sudo | [Deploy.md](https://github.com/adm-cube-infra/Compute/blob/main/Deploy.md) |
 | [BMC](https://github.com/adm-cube-infra/BMC/tree/main) | 按设备管理 RADIUS 权限 | [Deploy.md](https://github.com/adm-cube-infra/BMC/blob/main/Deploy.md) |

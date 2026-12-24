@@ -1,0 +1,53 @@
+# Toolkit 部署与卸载
+
+[部署导航](README.md) · [双架构内网验收](../validation/toolkit.md) · [开发待办](../TODO.md)
+
+[Toolkit 仓库](https://github.com/adm-cube-infra/Toolkit) · [管理端](https://github.com/adm-cube-infra/Toolkit/blob/main/Management.md) · [计算节点](https://github.com/adm-cube-infra/Toolkit/blob/main/Compute.md) · [业务机](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md)
+
+## 实施与验收顺序
+
+1. 管理员先在目标机配好网络、软件源、时间、解析和应急账号。管理端与 Web 机预置 HTTPS 证书和私钥。默认路径是 `/etc/cube/tls/fullchain.pem` 和 `/etc/cube/tls/privkey.pem`。门户下载的配置只包含路径，不传输站点私钥。
+2. 在管理机克隆 Toolkit，执行 `bin/init`，编辑 config.yaml 后执行 `bin/up`。管理机同时提供 SSO、门户和管理 SSH。BMC RADIUS 可选，固件设置和通用 OIDC 继续按各自的手册操作。
+3. 超级管理员在门户逐个登记实例。接入前先准备所需 DNS，每次只处理一个。下载的 config.yaml 含一次性令牌，按凭据保管。在目标机独立克隆一份 Toolkit，将该配置放入仓库根目录并执行 `bin/up`。等待健康回执，核对 UUID、地址和主机公钥指纹，再确认启用。若采用手动 JSON 或原计算节点安装器，勿与 Toolkit 交叉接管同一实例。
+4. 采集范围变化后，在 Usage 机对应实例执行 `bin/up` 更新采集账号，再到相关计算节点执行 `bin/collect` 同步转发和采集任务。登录台账核对实时快照与报表。没有安装 Usage 的计算节点仍然可以独立使用。
+5. 需要移除时先备份和停用，在目标机执行 `bin/remove`，确认门户已解除关联。恢复原实例时在原目录保留凭据和数据，下载同一 UUID 的新配置，执行 `bin/up` 后重新确认启用。永久注销会封存标识。强制解除不能证明机器已清理。
+
+## 一个应用实例一份 Toolkit
+
+使用同一个 Toolkit 仓库。同机部署多个应用或多个同类实例时，每个实例独立克隆一份，分别保管 config.yaml、运行状态和密钥。目录名便于识别，资源归属以实例 UUID 为准。门户不增加主机注册流程，不下发远程安装或卸载命令。
+
+- 管理机首次部署由本地管理员运行 `bin/init`，填写配置后运行 `bin/up`。一份管理端 Toolkit 协调 SSO、Portal 和管理节点 SSH，保留各自的实例 UUID。RADIUS 按需安装，移除单台 BMC 不得影响其他设备。
+- Compute、AI、Usage、Ayakaleaf 由超级管理员在门户登记实例，下载一份 config.yaml，复制到目标机对应目录，运行 `bin/up`。配置文件按凭据保管。一次性令牌只用于接入，成功后清除。门户收到健康检查回执后由超级管理员确认启用。重复执行不得重置已有凭据、UUID 或数据。
+- 正常移除时先在门户停用，再由超级管理员到目标机执行 `bin/remove`，门户收到回执后解除关联。机器已损坏时可从门户强制解除管理关系。取消接入和强制解除仅改变 IAM 侧状态，不能据此认定目标机已清理。
+
+## 资源归属
+
+| 资源 | 管理规则 |
+|---|---|
+| 应用容器、Compose 网络、端口、systemd 单元、Nginx 站点文件 | 按实例登记归属，部署前检查冲突。只清理本实例创建且仍归本实例所有的资源 |
+| MySQL、PostgreSQL、MongoDB、Redis | 需要容器时各实例独立运行。即使使用同一引擎和版本，也只共享镜像层。数据库使用独立凭据、卷、备份与恢复流程 |
+| 实例数据 | 默认放在系统盘的 `/var/lib/cube/<实例 UUID>/`，按引擎分子目录。安装前核对实际挂载，不自动接管旧目录或已有数据库 |
+| Docker Engine、Nginx 本体、共享 HTTPS 证书、系统软件包、镜像缓存 | 属于宿主机，移除最后一个实例也不得删除 |
+| 外部数据库 | 后续可选支持。生命周期由管理员维护，Toolkit 不删除数据库、表、账号或外部数据卷 |
+
+例如同机的两个 Usage 实例各有一套 MySQL 容器和数据目录。移除其中一个时，另一个的数据库、采集连接和报表必须保持可用。
+
+## 本地命令边界
+
+| 命令 | 行为 |
+|---|---|
+| `bin/stop` | 只停止本实例服务，保留容器、配置、数据及凭据 |
+| `bin/remove` | 清理本实例容器、专属网络和系统集成配置。保留业务数据、恢复所需密钥、配置和资源归属记录 |
+| `bin/purge` | 仅限已卸载的 Web 服务。展示待删除资源及实际数据路径，二次确认并输入完整实例 UUID 后，才可删除本实例专属数据和凭据。不得删除共享资源或外部数据库 |
+
+移除前核对本地登记的 UUID、容器与卷归属、实际挂载及路径。若归属不明、目录被替换、挂载指向其他实例或 UUID 不符，停止操作并说明原因。禁止通过宿主机全局清理命令实现实例卸载。保留数据不自动恢复已撤销的 IAM 身份，重新接入仍需核对实例与数据的绑定关系。
+
+## 节点重新接入后
+
+1. 在原机用原部署目录、主机密钥和新签发的同一 UUID 配置执行 `bin/up`。核对主机指纹后确认启用，验证 SSH。
+2. 逐个核对关联的 Usage。在业务机相应目录执行 `bin/up`，在计算节点运行 `bin/collect`。查看各实例最新快照。
+3. 节点离开授权范围会停止原记录共享。若成员报告中缺少已恢复节点，超级管理员应打开**身份关联**，选择对应台账和节点记录。核对原 UID、时间段及归属，确认是否重新共享。按[多台账说明](../operations/usage-cluster.md)检查节点管理权和报表。
+
+## 只部署 Ayakaleaf
+
+已有单站点的管理员可以继续使用 [Ayakaleaf-toolkit](https://github.com/adm-cube-infra/Ayakaleaf-toolkit/blob/master/Deploy.md)。组织的应用镜像和 Git Bridge 由该工具的镜像清单配套指定。项目名决定容器前缀。使用门户配置的新部署直接选本文的统一 Toolkit。
