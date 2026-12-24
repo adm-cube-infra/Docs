@@ -7,11 +7,19 @@
 | 内部根 CA | 20 年 | M 的 /root/lab/ca.crt 与 ca.key。更换根时一并更换内部 TLS，并同步计算节点和接入包 |
 | 内部 TLS | 10 年 | M 的 /root/lab/tls.crt 与 tls.key，authentik 的 Cube TLS 是同一份证书。轮换会重载 Nginx 和 LDAP |
 | authentik 内部 JWT、默认签名 | 各 10 年 | authentik 数据库。首次部署沿用内置密钥重签，主动轮换会更换密钥，原令牌可能失效 |
-| Usage MySQL CA、服务端、客户端 | 各约 10 年 | M 的 /var/lib/adm-accounting/mysql。沿用 MySQL 首装文件，轮换三张一组，重载 TLS，不替换账户认证用的 RSA 文件 |
+| Usage MySQL CA、服务端、客户端 | 各约 10 年 | 标准同机目录为 /var/lib/adm-accounting/mysql。异机由 W 按实例定位 ADM_DB_DATA。沿用 MySQL 首装文件，轮换三张一组，重载 TLS，不替换账户认证用的 RSA 文件 |
+
+## 异机 Usage
+
+先按 [Portal 异机部署说明](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md#异机-usage-mysql-证书验收) 配好受限 SSH 通道和接收程序。管理机无需访问数据库端口。每个台账实例单列 CA、服务端和客户端证书。显示名可能重复，操作前请逐字核对完整实例 UUID。列表只读取公有证书，只有显式查看或下载私钥时才向站点取回对应私钥。
+
+1. 确认数据库容器运行正常，记录三张证书指纹。站点不可达时无法检查有效期或发出该站点的到期通知，应先恢复连通。
+2. 点击任意一张的 **轮换**。接收端核对站点、实例、实际数据卷和数据库绑定，检查原证书和密钥后再切换。MySQL 重载 TLS，系统使用新客户端证书和报表账号重新连接、验证 CA 并查询节点表。
+3. 轮换完成后核对三个新指纹、回执和台账报表。若显示等待恢复，保留 M 的 `/root/lab/cert-rollback.json` 和 W 的 `/etc/cube-edge/<站点ID>/mysql-rollback.json`。后者含私钥。保留原卷及站点配置，恢复通信后在 M 启动 `cube-cert.service` 或等待定时器。提交前失败会恢复原三对文件，已决定提交时会重试确认。
 
 ## 操作与恢复
 
-先在管理机单独加密备份证书、私钥和对应数据库，并保留应急登录。核对签发者和指纹，点击轮换，确认范围后等待操作记录显示已完成。策略变更与证书轮换分开记录。证书事务串行执行。切换中服务可能短暂中断。更换后复核全新浏览器登录、LDAPS、相关服务和所有计算节点，重新备份。
+先在管理机和相关业务主机分别加密备份证书、私钥和对应数据库，并保留应急登录。核对签发者和指纹，点击轮换，确认范围后等待操作记录显示已完成。策略变更与证书轮换分开记录。证书事务串行执行。切换中服务可能短暂中断。更换后复核全新浏览器登录、LDAPS、相关服务和所有计算节点，重新备份。
 
 自动换根适用于 [SSO](https://github.com/adm-cube-infra/SSO/blob/main/Deploy.md)、[Portal](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md) 同机参考安装、Web 服务同机或已登记异机信任通道、已接入计算节点在线的环境。节点通过接入时固定的 SSH 主机密钥和受限命令分阶段安装新旧信任。切换后清除旧根并更新 /usr/local/share/cube-join/package.tgz。旧节点先随当前接入包升级绑定脚本。未登记的异机 Web、自定义卷、独立数据库、额外 TLS 客户端需另行协调信任，不要直接运行同机换根操作。
 

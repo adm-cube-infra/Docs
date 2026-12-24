@@ -1,8 +1,10 @@
 # ADM Cube 平台文档
 
+[GHCR 镜像发布与回滚](deployment/ghcr.md) · [双架构镜像锁](deployment/images.lock)
+
 [换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点部署](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [独立部署结果](validation/operations.md) · [开发待办](TODO.md)
 
-[账号、凭据与地址变更](superadmin-guide/changes.md)
+[混合架构与独立 Web 主机验收](validation/mixed-architecture.md) · [实例 UUID 与多网卡验收](validation/instances.md) · [账号、凭据与地址变更](superadmin-guide/changes.md)
 
 ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论文协作站点。成员从个人中心进入已获授权的服务。管理员可以逐个接入现有服务器，保留原账号的文件归属。
 
