@@ -44,6 +44,6 @@
 | Access 邮箱同步需人工复核 | 对照新旧邮箱、原身份源与席位，避免撤销其他人的会话 |
 | 任务清理未完成 | 检查进程归属、系统服务和控制组。共享 root 任务需单独核实 |
 
-策略回滚只能改变后续授权，不能找回已结束的任务。数据库恢复、跨实例接管与日常推送重试是不同操作，见[剩余待办](../TODO.md)。
+策略回滚只能改变后续授权，不能找回已结束的任务。日常推送重试不涉及数据库恢复或跨实例接管。
 
 [冲突与回执实现](https://github.com/adm-cube-infra/Portal/blob/main/policy/rollout.py) · [节点执行逻辑](https://github.com/adm-cube-infra/Compute/blob/main/ssh/connections.py)
