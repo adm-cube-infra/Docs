@@ -12,6 +12,7 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 | 新成员入组、分配角色、核对撤权 | [权限对照表](admin-guide/iam-permissions.md) · [角色与账号](admin-guide/roles.md) · [同步与回执](admin-guide/push.md) |
 | 接入新服务或迁移存量账号 | [应用接入](deployment/cube-access.md) · [身份关联](superadmin-guide/identity-mapping.md) |
 | 添加计算节点或带外管理设备 | [计算节点](superadmin-guide/node-enrollment.md) · [BMC](superadmin-guide/bmc-integration.md) |
+| 维护内部证书和私钥 | [证书管理与到期通知](superadmin-guide/certificates.md) |
 | 排查报表、模型调用或论文站点访问问题 | [Usage](operations/usage-cluster.md) · [AI](operations/ai-rate.md) · [Ayakaleaf](operations/overleaf-cube.md) |
 | 理解权限如何生效 | [架构设计](architecture/platform-design.md) · [Web 授权副本](architecture/web-replication.md) |
 
