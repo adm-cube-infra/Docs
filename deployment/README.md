@@ -1,6 +1,8 @@
 # 从空白环境部署 ADM Cube
 
-[文档导航](../README.md) · [应用接入](cube-access.md) · [四节点验收记录](../validation/internal-regression.md)
+[文档导航](../README.md) · [应用接入](cube-access.md) · [四节点图文手册](four-nodes.md) · [验收清单](../validation/checklist.md) · [中断后继续](../operations/installation.md)
+
+如果是首次部署，先用本页决定安装范围，再按[四节点手册](four-nodes.md)逐步执行。若已有门户，直接阅读下方目标模块及相应仓库的升级说明。
 
 ## 先建立管理入口
 

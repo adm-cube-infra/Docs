@@ -2,7 +2,7 @@
 
 [文档导航](README.md) · [平台设计](architecture/platform-design.md)
 
-已完成的单管理节点内网部署及业务验收见[四节点回归记录](validation/internal-regression.md)。
+已完成[独立内网部署及证书轮换](validation/git-install.md)和[存量迁移回归](validation/internal-regression.md)。已确认加密备份可读取，仍需在空白实例验证恢复。
 
 ## 待验证
 

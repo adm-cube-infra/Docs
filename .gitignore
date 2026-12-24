@@ -8,3 +8,8 @@ id_ed25519*
 config.yaml
 *.env
 .DS_Store
+private/
+logs/
+verified-hosts
+node_modules/
+access.json

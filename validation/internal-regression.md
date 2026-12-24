@@ -4,6 +4,8 @@
 
 从 Debian 13 母版重建四台虚拟机。管理节点运行 SSO、Portal、Usage、AI 和 Overleaf。C1、C2 在接入前放置存量账号，C3 为空白节点。使用工作区代码，Usage 基于 `cube-main`，Ayakaleaf 基于 `cube-server-pro`。两轮均使用发布前的本地工作区源码。验收后已移除四台虚拟机及临时克隆源，保留 Debian 13 母版。下文为历史测试结果。
 
+复现最新一轮从 Git 独立安装的过程，请查看[四节点手册](../deployment/four-nodes.md)和[对应版本](git-install.md#发布版本)。
+
 ## 两轮部署
 
 | 轮次 | 结果 |
