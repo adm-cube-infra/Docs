@@ -1,8 +1,8 @@
 # 四节点内网部署手册
 
-[部署导航](README.md) · [固定版本](versions.lock) · [逐项验收](../validation/checklist.md) · [对应的实测结果](../validation/git-install.md)
+[换 IP 操作手册](../operations/change-ip.md) · [部署导航](README.md) · [固定版本](versions.lock) · [逐项验收](../validation/checklist.md) · [对应的实测结果](../validation/operations.md)
 
-这条路线适合在一台新管理机上建立 Cube ID，接管两台有本地账号的计算节点，再添加一台新节点。每节的组件链接固定到验收时的源码，安装命令在链接的 Deploy.md 中。逐节操作，先核对当前服务，再接入下一个。已有平台升级请从[组件指南](../README.md#组件与部署指南)进入对应的更新章节。
+这条路线适合在一台新管理机上建立 Cube ID，接管两台有本地账号的计算节点，再添加一台新节点。每节的组件链接固定到本轮发布版本，安装命令在链接的 Deploy.md 中。逐节操作，先核对当前服务，再接入下一个。已有平台升级请从[组件指南](../README.md#组件与部署指南)进入对应的更新章节。
 
 ```mermaid
 flowchart TD
@@ -30,12 +30,14 @@ flowchart TD
 3. 为五个 Web 名称准备浏览器信任的完整证书链和私钥。在 M 建立权限 0700 的 /root/lab，存为 web.crt 与 web.key，私钥权限 0600。内部目录证书由 SSO 生成。
 
 ```text
-192.0.2.10 id-demo.internal.example.org portal-demo.internal.example.org
+192.0.2.10 id-demo.internal.example.org portal-demo.internal.example.org management-demo.internal.example.org
 192.0.2.10 usage-demo.internal.example.org ai-demo.internal.example.org overleaf-demo.internal.example.org
 192.0.2.11 server1-demo.internal.example.org
 192.0.2.12 server2-demo.internal.example.org
 192.0.2.13 server3-demo.internal.example.org
 ```
+
+管理域名使用内部 CA 签发的证书，无需开放公网。生产环境使用内网 DNS，测试用 hosts。首次登记前按门户预告的完整 serverN 名称核对解析，后续换 IP 见[固定域名运行维护](../superadmin-guide/changes.md)。
 
 在 M 设定的 site 文件中保持 M、LAN、IN、OUT、SUFFIX 一致。上述例子分别使用 192.0.2.10、192.0.2.0/24、internal.example.org、external.example.org、-demo。纯内网部署保留不同的外网占位域名，跳过 Cloudflare 章节。
 
@@ -67,7 +69,7 @@ for n in c1 c2 c3; do test -s "/root/lab/inventory/$n" || echo "missing $n"; don
 
 ## 3. SSO
 
-在 M 的同一 root 终端按 [SSO 第 1 至 3 节](https://github.com/adm-cube-infra/SSO/blob/6e27883b20618613e82fc74c59a4ccb9950e63c6/Deploy.md) 依次写入 site、渲染配置、初始化数据库、安装登录主题、配置 LDAPS。断线后进入 /root/lab 并执行 `source ./site`，先检查已有文件和容器，避免重复生成密钥。
+在 M 的同一 root 终端按 [SSO 第 1 至 3 节](https://github.com/adm-cube-infra/SSO/blob/67d2bfabb5218f7e366bc182404661b59cfdea1a/Deploy.md) 依次写入 site、渲染配置、初始化数据库、安装登录主题、配置 LDAPS。断线后进入 /root/lab 并执行 `source ./site`，先检查已有文件和容器，避免重复生成密钥。
 
 - 等待数据库迁移完成，用独立浏览器打开 https://id-demo.internal.example.org/if/admin/ ，确认 akadmin 登录后能进入原生管理后台。
 - 使用指南给出的信任链与目录只读凭据做 LDAPS 查询，确认能读到 akadmin。若失败，检查 ID 名称、端口 636、内部 CA 及 LDAP 容器日志。
@@ -75,7 +77,7 @@ for n in c1 c2 c3; do test -s "/root/lab/inventory/$n" || echo "missing $n"; don
 
 ## 4. Portal
 
-在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/94f52788f6b10164096d9bbf8c58973a035b6cfd/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
+在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/c590fce23de1c4bb7fd289e3474b45d13e5bae84/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
 
 ```bash
 bash /root/Docs/deployment/tools/02-check.sh portal
@@ -86,7 +88,7 @@ systemctl show -p Result cube-roles cube-enroll
 
 ## 5. Compute
 
-按 [Compute 第 1、2 节](https://github.com/adm-cube-infra/Compute/blob/bd9e0a9e8b2dd59f3025ad4c0f475a3b2d9c1699/Deploy.md) 在 M 渲染模板、发布安装器。然后对每台节点完整执行第 3 节，一次接入一台。
+按 [Compute 第 1、2 节](https://github.com/adm-cube-infra/Compute/blob/e2440e9a2553ece759dfa9ad09fc08aba0ca161a/Deploy.md) 在 M 渲染模板、发布安装器。然后对每台节点完整执行第 3 节，一次接入一台。
 
 1. 超级管理员进入 **授权管理 → 计算节点接入**，填写名称和内网 IP。将页面给出的命令复制到对应机器，用 root 运行并按提示输入令牌。
 2. 在该机执行 `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`，与门户核对后确认启用。取消接入只撤销 IAM 记录。
@@ -107,7 +109,7 @@ Web 站点统一先在 **应用管理** 登记内网 HTTPS 地址，将 **接入
 
 ![登记台账应用并选择计算节点范围](images/web.png)
 
-按 [Usage 第 1 至 6 节](https://github.com/adm-cube-infra/Usage/blob/0e3aa431e74fb71cdf3b9342d14291854840eb89/Deploy.md) 操作。使用 cube-main。登记时选所需节点，勾选全部计算节点会覆盖后续新增节点。
+按 [Usage 第 1 至 6 节](https://github.com/adm-cube-infra/Usage/blob/2e2df0bd242d912a01b845707b568c9f105b5d16/Deploy.md) 操作。使用 cube-main。登记时选所需节点，勾选全部计算节点会覆盖后续新增节点。
 
 1. 在 M 初始化数据库和 Web，运行 `bash /root/Docs/deployment/tools/02-check.sh usage`，核对 MySQL 实际卷及挂载盘。参考路径为 /var/lib/adm-accounting/mysql。
 2. 已有节点时填写实际节点 ID、地址和预留组号。逐台交换采集公钥和独立凭据，配置转发和采集服务。没有节点时按指南空载启动，跳过空清单生成。
@@ -122,13 +124,13 @@ export CUBE_BUILD="$HOME/cube-build-src"
 bash Docs/deployment/tools/01-checkout.sh "$CUBE_BUILD" AI Ayakaleaf
 ```
 
-**AI** 按 [AI 第 1 至 3 节](https://github.com/adm-cube-infra/AI/blob/0cd4a2c90b9bb4e738c99b2b60d241262ef21c72/Deploy.md) 登记实例并安装接收端。第 2 节选择一种构建方式。本次使用方式二交叉编译 amd64，回 M 后核对镜像与源码提交。完成首次初始化、独立恢复管理员和身份关联服务，再启用和授权。成员生成测试 Key，对 /v1/models 分别验证匿名 401 和持 Key 200。模型调用还需要可用渠道和额度。
+**AI** 按 [AI 第 1 至 3 节](https://github.com/adm-cube-infra/AI/blob/44abaaf3479723dcba55f7aee1d9cd2a5f2fbc73/Deploy.md) 登记实例并安装接收端。第 2 节选择一种构建方式。本次使用方式二交叉编译 amd64，回 M 后核对镜像与源码提交。完成首次初始化、独立恢复管理员和身份关联服务，再启用和授权。成员生成测试 Key，对 /v1/models 分别验证匿名 401 和持 Key 200。模型调用还需要可用渠道和额度。
 
-**Ayakaleaf** 按 [Ayakaleaf 方式一](https://github.com/adm-cube-infra/Ayakaleaf/blob/a51a3cb4667eddd35b3788f8e59508d200c09c28/Deploy.md) 从 cube-server-pro 构建 Web 和 Git Bridge。准备指南指定的上游运行环境和前端工具链。配置实例、MongoDB、Redis、Web、Git Bridge 与身份关联服务。启用授权后用成员创建项目，保存一段可辨认的注释，生成 Git Token，按页面地址克隆并核对文件。独立验收编译服务时另做 PDF 编译测试。
+**Ayakaleaf** 按 [Ayakaleaf 方式一](https://github.com/adm-cube-infra/Ayakaleaf/blob/d51ddfcc36fd1a4ce37e7e4dec5959b63ac9561a/Deploy.md) 从 cube-server-pro 构建 Web 和 Git Bridge。准备指南指定的上游运行环境和前端工具链。配置实例、MongoDB、Redis、Web、Git Bridge 与身份关联服务。启用授权后用成员创建项目，保存一段可辨认的注释，生成 Git Token，按页面地址克隆并核对文件。独立验收编译服务时另做 PDF 编译测试。
 
 ## 8. BMC
 
-在 M 按 [BMC 部署说明](https://github.com/adm-cube-infra/BMC/blob/af0c7dfd9eb9b5d03a01fe93b85210e23dfcd7f0/Deploy.md) 配置并安装服务。先保留设备的本地管理员。空配置时无 RADIUS 监听。通过门户登记设备的真实源 IP，再把生成的服务器地址、端口和共享密钥填入设备。回门户确认启用，首台设备待确认期间会拒绝登录。仅在可信管理网内使用，核对 UDP 1812 来源限制。
+在 M 按 [BMC 部署说明](https://github.com/adm-cube-infra/BMC/blob/1a88a4aa5716c7d1aed37ecb06edbdee70c3e67b/Deploy.md) 配置并安装服务。先保留设备的本地管理员。空配置时无 RADIUS 监听。通过门户登记设备的真实源 IP，再把生成的服务器地址、端口和共享密钥填入设备。回门户确认启用，首台设备待确认期间会拒绝登录。仅在可信管理网内使用，核对 UDP 1812 来源限制。
 
 在隔离环境可用装有 freeradius-utils 的节点模拟客户端，按[设备接入指南](../superadmin-guide/bmc-integration.md)验证普通成员被拒、授权管理员后通过、撤销后再次被拒。模拟测试不能证明实体设备 KVM 和虚拟介质可用。
 

@@ -26,3 +26,5 @@
 免 Access 的 API 路径仍要验证业务凭据。退出网页不会撤销 API Key。收回实例使用权后，等待本站收到拒绝策略，另行核对旧 Key 已不可用。多副本部署时需核实计数存储是否共享，不能把各进程的内存计数视作全站总额。
 
 [限流实现](https://github.com/adm-cube-infra/AI/blob/main/middleware/model-rate-limit.go) · [跨接口计数用例](https://github.com/adm-cube-infra/AI/blob/main/middleware/cube_rate_test.go)
+
+应用进入维护后，Key 暂时无法访问。仅轮换实例接入密钥并恢复服务时，原先获授权用户的模型 Key 继续有效。禁用用户或撤销应用使用权会使旧 Key 失效，重新授权后需要新建。旧版本已撤销的 Key 不会因升级自动恢复。

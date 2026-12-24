@@ -1,6 +1,6 @@
 # ADM Cube 平台文档
 
-[组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点部署](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [独立部署结果](validation/git-install.md) · [开发待办](TODO.md)
+[换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点部署](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [独立部署结果](validation/operations.md) · [开发待办](TODO.md)
 
 [账号、凭据与地址变更](superadmin-guide/changes.md)
 
@@ -11,7 +11,7 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 | 目标 | 阅读顺序 |
 |---|---|
 | 首次搭建 | [选择模块](deployment/README.md) → [四节点图文手册](deployment/four-nodes.md) → [逐项验收](validation/checklist.md) |
-| 复现已验证版本 | [提交清单](deployment/versions.lock) · [下载工具](deployment/tools/01-checkout.sh) · [从 Git 独立部署结果](validation/git-install.md) |
+| 复现已验证版本 | [提交清单](deployment/versions.lock) · [下载工具](deployment/tools/01-checkout.sh) · [从 Git 独立部署结果](validation/operations.md) |
 | 中断后继续 | [首装排查](operations/installation.md) · [本机只读检查](deployment/tools/02-check.sh) |
 | 评估存量账号迁移 | [历史迁移及撤权回归](validation/internal-regression.md) · [身份关联](superadmin-guide/identity-mapping.md) |
 
@@ -41,6 +41,6 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 
 ## 维护约定
 
-组件的安装命令、配置示例和升级步骤随各自源码维护。跨组件行为变化时，同步更新这里的手册、验收范围和[待办](TODO.md)。组件链接跟随维护分支。复现实验时使用[手册中的固定版本](validation/git-install.md#发布版本)。
+组件的安装命令、配置示例和升级步骤随各自源码维护。跨组件行为变化时，同步更新这里的手册、验收范围和[待办](TODO.md)。组件链接跟随维护分支。复现实验时使用[手册中的固定版本](deployment/versions.lock)。
 
 本站只保存可公开的通用说明。实际凭据、站点配置、业务数据和恢复备份由部署方另行保管。

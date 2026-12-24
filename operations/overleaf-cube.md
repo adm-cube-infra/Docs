@@ -34,6 +34,8 @@
 
 ## 维护
 
+进入维护期间，Cube 用户的 Git 请求会被拒绝。仅轮换站点接入密钥并恢复后，原 Git Token 仍可用。撤销应用使用权后再授权，用户要重新生成 Git Token。旧版本已经删除的令牌无法恢复。详见[复测记录](../validation/operations.md)。
+
 - `CUBE_STATUS_URL` 指向本站可通过 HTTPS 访问的状态网关，`CUBE_TOKEN` 必须匹配。可选 `CUBE_TLS_SPKI_SHA256` 用于指定公钥校验。多站点使用各自的虚拟主机和令牌。
 - 站点可用但账号状态不更新时，依次检查实例、接收版本、状态接口和 Web 日志。Git 单独失败时继续查 Git Bridge 路径、证书及项目授权。
 - 升级前保留 MongoDB、项目数据、Git 数据、环境配置和旧镜像。维护前先等门户收到最终回执。沙箱编译镜像另见 [TeX Live 指南](https://github.com/adm-cube-infra/Ayakaleaf-texlive-full/blob/main/Deploy.md)。

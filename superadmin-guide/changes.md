@@ -1,6 +1,6 @@
 # 账号、凭据和网络变更
 
-[平台文档](../README.md) · [账号权限](../admin-guide/roles.md) · [证书轮换](certificates.md) · [完整命令](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md)
+[换 IP 操作手册](../operations/change-ip.md) · [平台文档](../README.md) · [账号权限](../admin-guide/roles.md) · [证书轮换](certificates.md) · [完整命令](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md)
 
 ## 管理入口
 
@@ -19,8 +19,16 @@
 
 仅完成页面提交无法确认分发成功。轮换期间请勿并行维护同一实例。保留应急管理通道和独立备份，出现异常时记录版本、实例 ID 和回执，不将密钥放进截图、聊天或工单。门户允许超级管理员显式查看或下载管理端保管的凭据，节点本地生成的私钥保留在该节点。
 
-## 更换地址
+## 跨机连接与地址更新
 
-同一台计算节点换 IP，先撤下外网入口并进入维护。登记新地址时核对原主机公钥。主机密钥不符先确认是否重装或换机。自行部署的 DNS、hosts 和防火墙需要同步更新。BMC 以实际 RADIUS 来源 IP 为准，独立于计算节点。业务应用保留原实例，先准备新反代、TLS、业务站点及回调，再在维护状态修改地址。
+| 需要调整的连接 | 设置位置 | 变更后 |
+|---|---|---|
+| M 与计算节点间的 SSH、上报及转发 | Portal 和 Compute 的 config.yaml，site.transport 选 dns 或 ip | 切换模式时重新渲染并刷新固定公钥。DNS 模式下更换 IP 无需重新渲染 |
+| 管理节点 IP 和域名 | 各仓库的 site.management_ip、internal_domain、host_suffix，部署目录 site 和 Nginx | 核对监听、来源限制、容器解析和证书 |
+| 独立 Web 主机的 SSH | Portal 的 web_trust.host 和 port | 同步更新 web-hosts，复核登记公钥 |
+| Web 业务入口、认证回调 | 接入时填写的业务地址及站点自身配置 | 保持原 URL 可减少 OIDC 变更，单独核对反代 |
+| BMC | 设备端 RADIUS 设置及门户登记的实际来源 IPv4 | 在维护窗口核对本地登录和认证结果 |
 
-管理节点迁移涉及认证、门户、内部 TLS、业务站点与计算节点。在计算节点接入界面下载迁移计划，按 Portal 部署文档执行预检及逐机操作。管理端域名变化时保留各业务入口，更新它们的认证地址。Usage 只有在同一个身份目录和同一个实例迁址时才能复用历史账号命名空间。切换后另开浏览器，核对原有项目、用量、模型账号、LDAP、SSH 和策略回执，再清理原入口。脚本不会修改网络设备、外部 DNS 和 Cloudflare 资源。
+新装采用 DNS 模式。固定各机器的完整域名，每个名称对应一个 IPv4。管理机与各计算节点上的 /etc/cube-addresses.yaml 保存 management 域名。业务机可附加 web 域名。更换同一机器的 IP 时，更新网卡和指向该机的 A 记录。开发环境才手动维护 hosts。保留原登录域名、SSH 主机密钥及账号关联。
+
+各端 cube-addresses.timer 每轮检查结束约一分钟后重试。解析延迟期间可能出现短暂中断。管理机核对本机地址，计算节点地址变化须通过已登记公钥核验。需要立即刷新时执行 `systemctl start cube-addresses.service`，再检查 `journalctl -u cube-addresses -n 40`。核对 SSH、策略回执、各站登录退出和采集。涉及设备固件、外部网络、独立代理或新网段时，另行核对配置。详见 [Portal 网络维护](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md)。
