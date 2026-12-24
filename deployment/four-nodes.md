@@ -139,3 +139,5 @@ bash Docs/deployment/tools/01-checkout.sh "$CUBE_BUILD" AI Ayakaleaf
 ![轮换完成后展开验证与分发回执](images/receipt.png)
 
 在 M 和各节点运行 [02-check.sh](tools/02-check.sh) 的 trust 模式，对照内部根摘要。M 有安装包时还会打印包内根证书的摘要。逐个站点用新会话重新登录，复查目录、SSH、Git 和个人报表。另行保管凭据和恢复材料。截图中的地址与实例标识使用演示值。
+
+账号、凭据和地址变更详见[运维说明](../superadmin-guide/changes.md)。
