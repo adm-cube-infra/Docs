@@ -1,0 +1,10 @@
+CERT/
+.private/
+.env*
+*.key
+*.pem
+*.asc
+id_ed25519*
+config.yaml
+*.env
+.DS_Store

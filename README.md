@@ -1,0 +1,34 @@
+# ADM Cube 平台文档
+
+[组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [部署顺序](deployment/README.md) · [回归记录](validation/internal-regression.md) · [开发待办](TODO.md)
+
+ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论文协作站点。成员从个人中心进入已获授权的服务。管理员可以逐个接入现有服务器，保留原账号的文件归属。
+
+## 按任务查找
+
+| 我需要做什么 | 从哪里开始 |
+|---|---|
+| 登录应用、配置 SSH、退出其他设备 | [个人中心](user-guide/personal-center.md) · [会话管理](user-guide/session-management.md) |
+| 新成员入组、分配角色、核对撤权 | [权限对照表](admin-guide/iam-permissions.md) · [角色与账号](admin-guide/roles.md) · [同步与回执](admin-guide/push.md) |
+| 接入新服务或迁移存量账号 | [应用接入](deployment/cube-access.md) · [身份关联](superadmin-guide/identity-mapping.md) |
+| 添加计算节点或带外管理设备 | [计算节点](superadmin-guide/node-enrollment.md) · [BMC](superadmin-guide/bmc-integration.md) |
+| 排查报表、模型调用或论文站点访问问题 | [Usage](operations/usage-cluster.md) · [AI](operations/ai-rate.md) · [Ayakaleaf](operations/overleaf-cube.md) |
+| 理解权限如何生效 | [架构设计](architecture/platform-design.md) · [Web 授权副本](architecture/web-replication.md) |
+
+## 组件与部署指南
+
+| 组件 | 用途 | 指南 |
+|---|---|---|
+| [SSO](https://github.com/adm-cube-infra/SSO/tree/main) | Cube ID 统一认证、LDAP 和登录主题 | [Deploy.md](https://github.com/adm-cube-infra/SSO/blob/main/Deploy.md) |
+| [Portal](https://github.com/adm-cube-infra/Portal/tree/main) | 个人中心、授权、身份关联与策略分发 | [Deploy.md](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md) |
+| [Compute](https://github.com/adm-cube-infra/Compute/tree/main) | 计算节点接入、SSH 与 sudo | [Deploy.md](https://github.com/adm-cube-infra/Compute/blob/main/Deploy.md) |
+| [BMC](https://github.com/adm-cube-infra/BMC/tree/main) | 按设备管理 RADIUS 权限 | [Deploy.md](https://github.com/adm-cube-infra/BMC/blob/main/Deploy.md) |
+| [Usage](https://github.com/adm-cube-infra/Usage/tree/cube-main) | 资源采集与台账，使用 `cube-main` | [Deploy.md](https://github.com/adm-cube-infra/Usage/blob/cube-main/Deploy.md) |
+| [AI](https://github.com/adm-cube-infra/AI/tree/main) | 模型网关和 API Key | [Deploy.md](https://github.com/adm-cube-infra/AI/blob/main/Deploy.md) |
+| [Ayakaleaf](https://github.com/adm-cube-infra/Ayakaleaf/tree/cube-server-pro) | 论文协作与 Git Bridge，使用 `cube-server-pro` | [Deploy.md](https://github.com/adm-cube-infra/Ayakaleaf/blob/cube-server-pro/Deploy.md) |
+
+## 维护约定
+
+组件的安装命令、配置示例和升级步骤随各自源码维护。跨组件行为变化时，同步更新这里的手册、验收范围和[待办](TODO.md)。复盘历史部署时，查看[发布版本](validation/internal-regression.md#发布版本)中的固定提交。
+
+本站只保存可公开的通用说明。实际凭据、站点配置、业务数据和恢复备份由部署方另行保管。
