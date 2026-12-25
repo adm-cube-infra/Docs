@@ -90,3 +90,9 @@ bin/status
 ## 首次统一发行
 
 候选版 [v0.1.0-rc.1](https://github.com/adm-cube-infra/Toolkit/tree/v0.1.0-rc.1) 沿用已验证的两个锁文件。四台 AMD64 内网测试机上的管理实例、两台计算节点与三个 Web 实例均经过 `bin/plan`、`bin/up`、`bin/version` 验证，首次补记发行版本无需重建容器或重新注册。独立 Git 检出验证了指定标签、最新候选版、无正式版时停止、签名检查、保护本地修改和拒绝直接降级。操作步骤见[选择发行版本](../deployment/toolkit.md#选择发行版本)。
+
+## v0.1.0 正式版
+
+[正式版](https://github.com/adm-cube-infra/Toolkit/releases/tag/v0.1.0) 的锁摘要为 `62002111413c`。四台全新 AMD64 实验机已完成 rc.2 独立部署，覆盖内网与 Cloudflare Access、双计算节点、异机 Web 服务和两台模拟 BMC。AI 使用隔离的模拟上游。实体 KVM、虚拟介质和容器化编译未纳入本轮验证。
+
+正式版沿用 rc.2 业务镜像和组件运行代码。针对公网反代生成器的变更，使用管理机实际内网站点生成临时公网配置。Nginx 配置检查通过，回环 8443 接收经标准 HTTPS 入口模拟转发的请求。`/if/admin/` 跳到 `/cube-admin-start`，后者跳回 `/if/admin/`，两次响应均为 302，均未携带回源端口。此次增量复核没有重新发布测试域名。已部署的公网配置需要按 [部署说明](../deployment/toolkit.md#选择发行版本)手动更新。
