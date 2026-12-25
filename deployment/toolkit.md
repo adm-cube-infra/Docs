@@ -22,7 +22,7 @@
 
 ## 在 Docker 中查找实例
 
-Web 容器名由应用类型、完整 UUID 和组件组成。例如，Usage 同一实例的两个容器为 `cube-usage-<UUID>-web` 和 `cube-usage-<UUID>-mysql`。AI 使用 `cube-ai` 前缀，Ayakaleaf 使用 `cube-ayakaleaf` 前缀。组件名和旧部署升级步骤见 [Toolkit Web 指南](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md)。管理机的认证、目录与 RADIUS 容器继续使用原有名称。
+Web 容器名由应用类型、完整 UUID 和组件组成。例如，Usage 同一实例的两个容器为 `cube-usage-<UUID>-web` 和 `cube-usage-<UUID>-mysql`。AI 使用 `cube-ai` 前缀，Ayakaleaf 使用 `cube-ayakaleaf` 前缀。组件名和旧部署升级步骤见 [Toolkit Web 指南](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md)。认证、目录与 RADIUS 的命名见[管理节点容器命名](#管理节点容器命名)。
 
 从门户复制实例 UUID 后，可用下面的命令查找对应容器。管理脚本使用实例标签或 Compose 服务名，避免依赖容器名的具体格式。
 
@@ -62,3 +62,20 @@ docker ps -a --filter "label=org.cube.instance=$uuid" --format '{{.Names}} {{.St
 ## 只部署 Ayakaleaf
 
 已有单站点的管理员可以继续使用 [Ayakaleaf-toolkit](https://github.com/adm-cube-infra/Ayakaleaf-toolkit/blob/master/Deploy.md)。组织的应用镜像和 Git Bridge 由该工具的镜像清单配套指定。项目名决定容器前缀。使用门户配置的新部署直接选本文的统一 Toolkit。
+
+## 管理节点容器命名
+
+SSO 使用 `cube-sso-<SSO UUID>-<组件>`，组件为 `postgresql`、`server`、`worker` 和 `ldap`。管理节点与 SSO 各有自己的 UUID。
+
+多台 BMC 共用 `cube-bmc-<Outpost UUID>-radius`。UUID 来自 authentik 的 Cube BMC Outpost，与单台设备的 UUID 分开保存。增删设备时容器名保持不变。Compose 项目仍为 `cube-bmc-radius`。
+
+用项目和服务名定位容器，包含停止的实例。
+
+```bash
+docker compose -p auth ps -a
+docker compose -p ldap ps -a
+# 已安装 BMC 时执行
+docker compose -p cube-bmc-radius ps -a
+```
+
+旧版管理机需在维护窗口配套更新 SSO、Portal、BMC 和 Toolkit，保留原数据库、安装密钥、UUID 与挂载。旧版 Toolkit 的容器名和 Compose 文件有归属校验，直接改名或仅替换 Toolkit 会导致校验失败。管理机尚无自动跨版本升级命令。

@@ -32,7 +32,7 @@
 
 撤权或禁用影响后续认证。已有网页、KVM 或虚拟介质会话由固件管理，需要时在设备上单独结束。下线前先确认本地管理员仍可登录，在设备上关闭 RADIUS，再停用并移除门户实例。
 
-超时先查路由、源 IP、UDP 转发、端口占用和共享密钥。收到拒绝则查待确认状态、用户权限与同步回执。容器状态可用 `docker inspect cube-bmc-radius --format '{{.State.Status}}'` 查看。日志和截图不得包含密钥。
+超时先查路由、源 IP、UDP 转发、端口占用和共享密钥。收到拒绝则查待确认状态、用户权限与同步回执。容器状态可用 `docker inspect "$(docker compose -p cube-bmc-radius ps -aq radius)" --format '{{.State.Status}}'` 查看。日志和截图不得包含密钥。
 
 ## RADIUS 地址变化
 
