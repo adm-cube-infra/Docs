@@ -20,6 +20,17 @@
 - Compute、AI、Usage、Ayakaleaf 由超级管理员在门户登记实例，下载一份 config.yaml，复制到目标机对应目录，运行 `bin/up`。配置文件按凭据保管。一次性令牌只用于接入，成功后清除。门户收到健康检查回执后由超级管理员确认启用。重复执行不得重置已有凭据、UUID 或数据。
 - 正常移除时先在门户停用，再由超级管理员到目标机执行 `bin/remove`，门户收到回执后解除关联。机器已损坏时可从门户强制解除管理关系。取消接入和强制解除仅改变 IAM 侧状态，不能据此认定目标机已清理。
 
+## 在 Docker 中查找实例
+
+Web 容器名由应用类型、完整 UUID 和组件组成。例如，Usage 同一实例的两个容器为 `cube-usage-<UUID>-web` 和 `cube-usage-<UUID>-mysql`。AI 使用 `cube-ai` 前缀，Ayakaleaf 使用 `cube-ayakaleaf` 前缀。组件名和旧部署升级步骤见 [Toolkit Web 指南](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md)。管理机的认证、目录与 RADIUS 容器继续使用原有名称。
+
+从门户复制实例 UUID 后，可用下面的命令查找对应容器。管理脚本使用实例标签或 Compose 服务名，避免依赖容器名的具体格式。
+
+```bash
+read -r -p '实例 UUID ' uuid
+docker ps -a --filter "label=org.cube.instance=$uuid" --format '{{.Names}} {{.Status}}'
+```
+
 ## 资源归属
 
 | 资源 | 管理规则 |
