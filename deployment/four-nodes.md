@@ -55,7 +55,7 @@ bash Docs/deployment/tools/01-checkout.sh /root/lab/src
 bash Docs/deployment/tools/02-check.sh before
 ```
 
-若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/10b032abba6afc0e483d29b899e92042e5fd6359)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
+若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/9b72eb464a0cbc4ebfcc2d4a8b6ee2a5f9ef54c0)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
 
 [下载工具](tools/01-checkout.sh)按 [versions.lock](versions.lock) 获取七个组件的完整提交号并核验 HEAD，使用 detached HEAD。Docs 行仅记录验收时阅读的文档版本。组件指南中下载到上述已有目录的 git clone 行跳过，继续执行配置和构建步骤。独立构建机仍需准备源码，见第 7 节。
 

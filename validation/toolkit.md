@@ -86,3 +86,7 @@ bin/status
 | 业务节点 | Usage、AI、Ayakaleaf 各自完成更新。重复运行未生成额外冷备份。原 AI 密钥访问成功，Git 克隆读到原项目，两个采集来源持续在线 |
 
 计算节点重新启用期间恰逢 Ayakaleaf 冷备，策略投递曾等待该站点恢复。服务恢复后自动完成回执。实际升级宜[逐个实例操作](../deployment/toolkit.md#在原目录升级)，避免同时切换业务站点和提交权限变更。
+
+## 首次统一发行
+
+候选版 [v0.1.0-rc.1](https://github.com/adm-cube-infra/Toolkit/tree/v0.1.0-rc.1) 沿用已验证的两个锁文件。四台 AMD64 内网测试机上的管理实例、两台计算节点与三个 Web 实例均经过 `bin/plan`、`bin/up`、`bin/version` 验证，首次补记发行版本无需重建容器或重新注册。独立 Git 检出验证了指定标签、最新候选版、无正式版时停止、签名检查、保护本地修改和拒绝直接降级。操作步骤见[选择发行版本](../deployment/toolkit.md#选择发行版本)。

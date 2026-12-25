@@ -80,9 +80,35 @@ docker compose -p cube-bmc-radius ps -a
 
 早于 UUID 容器命名的管理机须先迁移容器名及归属记录。
 
+## 选择发行版本
+
+首个候选版为 `v0.1.0-rc.1`。每个发行标签固定一套脚本、源码提交和镜像锁。根目录的 `version` 随 Git 标签切换，`config.yaml` 的 `version: 1` 仅描述配置格式。请勿手动改动版本文件来升级。
+
+在可信的独立 Toolkit Git 目录中，以 root 运行以下命令。目标机需要 Git、Python 3 和 `gpgv`。新管理机可先选择版本，再执行 `bin/init` 和编辑配置。已有实例保留原配置和运行目录。
+
+```bash
+bin/version
+bin/select-version v0.1.0-rc.1
+```
+
+也可把参数换成 `latest` 选择最新版本（含候选版），或用 `stable` 仅选择正式版。没有匹配标签就停止。版本按主、次、补丁和候选序号的数值排序，同号正式版优先。建议先在管理机确定完整标签，再在其他实例选择相同标签。
+
+工具从 origin 拉取对应标签，使用切换前目录中的 `release-key.asc` 和 `gpgv` 核对签名，检查版本文件和两份锁文件，再切换到该提交。首次获取 Toolkit 必须使用可信渠道。发布公钥指纹为 `706041A2F77B0B27F556BD18E36F9B26ADE267B7`。本地已跟踪的文件有改动时先处理差异。切换后处于分离 HEAD，后续仍用 `bin/select-version` 选版。要重新跟随开发分支时显式执行 `git switch main` 和 `git pull --ff-only`。
+
+选择版本不会操作服务。已有实例还需执行以下命令。
+
+```bash
+bin/plan
+bin/up
+bin/version
+bin/status
+```
+
+`bin/version` 分列目标版本和上次成功应用的版本，附两份锁文件的联合摘要前 12 位。摘要便于对照本地修改，签名核验发生在选版时。旧实例首次运行会显示未记录，成功执行 `bin/up` 后补记。只有发行元数据变化时，核验服务并更新记录即可。在役实例拒绝切换到更低版本，选择旧版测试请使用干净目录和隔离数据。
+
 ## 在原目录升级
 
-在各实例自己的 Toolkit 目录操作，保留 `config.yaml`、`runtime/` 和数据目录。首次从旧版切换时，先完成一次原配置下的更新，建立版本记录。管理机须已使用 UUID 容器命名。日常启停仍用 `bin/start`、`bin/stop` 和 `bin/restart`。
+以下示例适用于仍跟随 main 的目录。已切换到发行标签时省略 Git 拉取步骤。在各实例自己的 Toolkit 目录操作，保留 `config.yaml`、`runtime/` 和数据目录。首次从旧版切换时，先完成一次原配置下的更新，建立版本记录。管理机须已使用 UUID 容器命名。日常启停仍用 `bin/start`、`bin/stop` 和 `bin/restart`。
 
 ```bash
 git pull --ff-only
