@@ -78,4 +78,23 @@ docker compose -p ldap ps -a
 docker compose -p cube-bmc-radius ps -a
 ```
 
-旧版管理机需在维护窗口配套更新 SSO、Portal、BMC 和 Toolkit，保留原数据库、安装密钥、UUID 与挂载。旧版 Toolkit 的容器名和 Compose 文件有归属校验，直接改名或仅替换 Toolkit 会导致校验失败。管理机尚无自动跨版本升级命令。
+早于 UUID 容器命名的管理机须先迁移容器名及归属记录。
+
+## 在原目录升级
+
+在各实例自己的 Toolkit 目录操作，保留 `config.yaml`、`runtime/` 和数据目录。首次从旧版切换时，先完成一次原配置下的更新，建立版本记录。管理机须已使用 UUID 容器命名。日常启停仍用 `bin/start`、`bin/stop` 和 `bin/restart`。
+
+```bash
+git pull --ff-only
+bin/plan
+bin/up
+bin/status
+```
+
+- `config.yaml` 的 `version: 1` 表示配置格式。部署版本随 Toolkit 中的 `versions.lock`、`images.lock` 和部署脚本更新。普通升级无需改配置格式版本，也不要重新执行 `bin/init`。若自行选版，源码填完整提交，镜像同时锁定标签、摘要和构建提交。自行修改锁文件后须先处理与上游更新的差异。
+- `bin/plan` 显示本实例相关的提交、镜像和配置变化。它可能读取门户状态或填充源码缓存，不停止服务。预览与执行之间如有变化，以执行时检查为准。避免多人同时修改部署目录。
+- 先升级管理机，待健康检查通过后逐个升级业务实例和计算节点。计算节点软件更新需先在门户点 **进入维护** 和 **更新组件**，升级后确认启用。初次接入仍按原流程下载配置。
+- 有版本变化时安排维护窗口。工具会先冷备份并核验归档，更新通过后记录新版本。相同版本重复运行只启动和检查，Usage 还会同步采集来源。升级与来源同时变化时，请在升级成功后再运行一次 `bin/up`。
+- 自动恢复仅覆盖组件能够验证的范围。需要数据库降级、主机恢复或跨版本身份迁移时，按组件指南处理。冷备份包含敏感信息，原部署目录以外的 HTTPS 私钥、外部数据库和用户文件须单独备份。
+
+详细操作见 [管理机升级](https://github.com/adm-cube-infra/Toolkit/blob/main/Management.md#在役管理机升级)、[计算节点更新](https://github.com/adm-cube-infra/Toolkit/blob/main/Compute.md#在役更新) 和 [Web 更新](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md#在原目录更新版本)。
