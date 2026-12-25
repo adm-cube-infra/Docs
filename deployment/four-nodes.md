@@ -55,7 +55,7 @@ bash Docs/deployment/tools/01-checkout.sh /root/lab/src
 bash Docs/deployment/tools/02-check.sh before
 ```
 
-若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/9b72eb464a0cbc4ebfcc2d4a8b6ee2a5f9ef54c0)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
+若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/5045393bdba0023ed1f6d6beac8a580161f1cd17)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
 
 [下载工具](tools/01-checkout.sh)按 [versions.lock](versions.lock) 获取七个组件的完整提交号并核验 HEAD，使用 detached HEAD。Docs 行仅记录验收时阅读的文档版本。组件指南中下载到上述已有目录的 git clone 行跳过，继续执行配置和构建步骤。独立构建机仍需准备源码，见第 7 节。
 
@@ -73,7 +73,7 @@ for n in c1 c2 c3; do test -s "/root/lab/inventory/$n" || echo "missing $n"; don
 
 ## 3. SSO
 
-在 M 的同一 root 终端按 [SSO 第 1 至 3 节](https://github.com/adm-cube-infra/SSO/blob/f8de26392747f55770049b63dd83f17ee6b0e8f8/Deploy.md) 依次写入 site、渲染配置、初始化数据库、安装登录主题、配置 LDAPS。断线后进入 /root/lab 并执行 `source ./site`，先检查已有文件和容器，避免重复生成密钥。
+在 M 的同一 root 终端按 [SSO 第 1 至 3 节](https://github.com/adm-cube-infra/SSO/blob/5f1a375b9188bc88bcca3ca98225589a75140a43/Deploy.md) 依次写入 site、渲染配置、初始化数据库、安装登录主题、配置 LDAPS。断线后进入 /root/lab 并执行 `source ./site`，先检查已有文件和容器，避免重复生成密钥。
 
 - 等待数据库迁移完成，用独立浏览器打开 https://id-demo.internal.example.org/if/admin/ ，确认 akadmin 登录后能进入原生管理后台。
 - 使用指南给出的信任链与目录只读凭据做 LDAPS 查询，确认能读到 akadmin。若失败，检查 ID 名称、端口 636、内部 CA 及 LDAP 容器日志。
@@ -81,7 +81,7 @@ for n in c1 c2 c3; do test -s "/root/lab/inventory/$n" || echo "missing $n"; don
 
 ## 4. Portal
 
-在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/a2545ca2b218a8901a49e7763e79dcd9bba19970/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
+在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/742cf2b9a68962c453d705cdc0512e879319484d/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
 
 ```bash
 bash /root/Docs/deployment/tools/02-check.sh portal
@@ -134,7 +134,7 @@ bash Docs/deployment/tools/01-checkout.sh "$CUBE_BUILD" AI Ayakaleaf
 
 ## 8. BMC
 
-在 M 按 [BMC 部署说明](https://github.com/adm-cube-infra/BMC/blob/74b8f2e565ce013c91eee3ffb5c2e2d27569913e/Deploy.md) 配置并安装服务。先保留设备的本地管理员。空配置时无 RADIUS 监听。通过门户登记设备的真实源 IP，再把生成的服务器地址、端口和共享密钥填入设备。回门户确认启用，首台设备待确认期间会拒绝登录。仅在可信管理网内使用，核对 UDP 1812 来源限制。
+在 M 按 [BMC 部署说明](https://github.com/adm-cube-infra/BMC/blob/1896e16218c9a9206a2046c9fe57628d57abce11/Deploy.md) 配置并安装服务。先保留设备的本地管理员。空配置时无 RADIUS 监听。通过门户登记设备的真实源 IP，再把生成的服务器地址、端口和共享密钥填入设备。回门户确认启用，首台设备待确认期间会拒绝登录。仅在可信管理网内使用，核对 UDP 1812 来源限制。
 
 在隔离环境可用装有 freeradius-utils 的节点模拟客户端，按[设备接入指南](../superadmin-guide/bmc-integration.md)验证普通成员被拒、授权管理员后通过、撤销后再次被拒。模拟测试不能证明实体设备 KVM 和虚拟介质可用。
 

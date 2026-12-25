@@ -2,7 +2,7 @@
 
 [文档导航](../README.md) · [BMC 部署指南](https://github.com/adm-cube-infra/BMC/blob/main/Deploy.md) · [权限对照](../admin-guide/iam-permissions.md)
 
-**设备登录可以直接使用 RADIUS。外网入口仍是待实施方案。** BMC 按管理 IP 独立登记，计算节点是否接入、操作系统是否在线、用户是否有 SSH 或 sudo，都不决定 BMC 权限。
+**设备登录可以直接使用 RADIUS。外网可按设备独立授权。** BMC 按管理 IP 独立登记，计算节点是否接入、操作系统是否在线、用户是否有 SSH 或 sudo，都不决定 BMC 权限。
 
 空白部署可在没有设备的情况下完成安装。此时 RADIUS 容器处于已创建或停止状态，尚不能证明设备登录、KVM 或虚拟介质可用。[早期回归](../validation/internal-regression.md)覆盖空白安装。[后续内网部署](../validation/git-install.md)使用模拟客户端验证了授权前拒绝、授予管理员后通过、撤权后再次拒绝。
 
@@ -47,6 +47,12 @@
 
 ## 外网访问方案
 
-暂缓实施。计划为多台 BMC 共用独立 Tunnel，在有条件的管理机和计算节点上运行连接器副本。每个副本都必须能访问全部目标设备。每台设备使用单独的公网域名和 Access 策略，保留内网直连。
+在门户登记时填写公网入口，按 [BMC 部署指南](https://github.com/adm-cube-infra/BMC/blob/main/Deploy.md#外网访问)配置独立 Access 应用。IAM 超级管理员自动获得已启用设备的管理员和已开放的外网权限。其他账号在独立授权模式下需要同时获得该设备的管理员与外网访问权限。
+
+两台模拟设备与真实 Cloudflare Access 已验证内外网授权隔离、互换权限、RADIUS 管理员回包和 WebSocket 转发。撤销 Access 会话后，已有 WebSocket 仍可收发消息。实体设备的 KVM 与虚拟介质需单独验收。
+
+### 应急访问（暂缓）
+
+计划为多台 BMC 共用独立 Tunnel，在有条件的管理机和计算节点上运行连接器副本。每个副本都必须能访问全部目标设备。每台设备使用单独的公网域名和 Access 策略，保留内网直连。
 
 管理节点故障时，常规 Cube ID 和 RADIUS 可能同时不可用。应急路径需使用独立身份源通过 Access，再用设备本地管理员登录。至少一个连接器、网络和 BMC 待机供电必须可用。该方案不能替代供电和网络保障。
