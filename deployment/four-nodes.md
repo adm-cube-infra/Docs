@@ -55,7 +55,7 @@ bash Docs/deployment/tools/01-checkout.sh /root/lab/src
 bash Docs/deployment/tools/02-check.sh before
 ```
 
-若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/ee2b1d20fdd1867d1f584170863c4bccffbb64e3)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
+若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/9004f1a8fe9a32e930f8d8c02a70c3963463bb28)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
 
 [下载工具](tools/01-checkout.sh)按 [versions.lock](versions.lock) 获取七个组件的完整提交号并核验 HEAD，使用 detached HEAD。Docs 行仅记录验收时阅读的文档版本。组件指南中下载到上述已有目录的 git clone 行跳过，继续执行配置和构建步骤。独立构建机仍需准备源码，见第 7 节。
 
@@ -81,7 +81,7 @@ for n in c1 c2 c3; do test -s "/root/lab/inventory/$n" || echo "missing $n"; don
 
 ## 4. Portal
 
-在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/2527fcd2e947b433c929b4ba269e07ee1f5d395f/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
+在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/9d30aca397e55bd847ba3dd02d4be7578dcbb568/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
 
 ```bash
 bash /root/Docs/deployment/tools/02-check.sh portal
@@ -120,6 +120,7 @@ Web 站点统一先在 **应用管理** 登记内网 HTTPS 地址，将 **接入
 3. 重设本地管理密码，验证域名访问。成员登录计算节点产生实际活动后，核对采集快照、节点和 UID。需要共享既有用量时，在门户按节点核实归属后关联。对比个人汇总和明细。
 
 ## 7. AI 与 Ayakaleaf
+验收存量 Overleaf 账号时，请在首次启动前阅读[隔离环境演练](../validation/overleaf-lab.md)。常规新装无需此步骤。
 
 独立构建机可先克隆当前 Docs 并执行以下命令。以下示例从构建机上 Docs 的父目录开始。在两个组件的独立构建代码块中，将创建 repo 的 git clone 行分别替换为 `git clone --no-local "$CUBE_BUILD/AI" repo` 和 `git clone --no-local "$CUBE_BUILD/Ayakaleaf" repo`。其余归档、构建、传输和镜像校验按对应指南执行。
 
