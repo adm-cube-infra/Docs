@@ -10,7 +10,7 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 
 ## 安装与验收
 
-[RC7 · ARM64 统计和运行维护验收](validation/rc7.md) · [RC6 升级与登录、密钥验收](validation/rc6.md) · [RC4 四机独立部署验收](validation/rc4.md)
+[RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md) · [RC7 · ARM64 统计和运行维护验收](validation/rc7.md) · [RC6 升级与登录、密钥验收](validation/rc6.md) · [RC4 四机独立部署验收](validation/rc4.md)
 
 [手动冷备与系统重装](operations/reinstall.md) · [主机地址变更](operations/change-ip.md)
 

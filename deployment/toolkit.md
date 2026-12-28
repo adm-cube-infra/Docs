@@ -83,7 +83,18 @@ docker compose -p cube-bmc-radius ps -a
 
 ## 选择发行版本
 
-当前候选版为 `v0.1.0-rc.7`。升级前安排维护窗口，按恢复指南手动冷备。建议顺序如下。
+### Overleaf 的内层工具与升级准备
+
+RC8 由 Cube Toolkit 按 `versions.lock` 安装 [Ayakaleaf-toolkit](https://github.com/adm-cube-infra/Ayakaleaf-toolkit)。从旧的平铺布局切换时，**先在原版外层执行 `bin/backup`、`bin/stop`，再切换版本**。冷备要和原版工具一起保留。首次安装请让工具创建内层目录，不要预先克隆进去。
+
+- 从外层执行 `bin/up`、`bin/start`、`bin/stop`、`bin/backup` 和 `bin/restore`，使接入服务与站点保持一致。
+- 内层目录是 `data/ayakaleaf-toolkit/`。可进入该目录运行 `bin/doctor` 和 `bin/docker-compose ps`。站点自定义项写入内层 `config/variables.env`，回到外层用 `bin/plan`、`bin/up` 生效。请勿覆盖外层托管的注册和 OIDC 设置。
+- 默认从本站 `/logo` 加载标识。可替换内层 `config/logo.png`。HTTP/2 默认开启，HTTP/3 由外层 `http3: true` 启用。详见 [Web 维护手册](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md#overleaf-的-nginx-与-logo)。
+- [独立站点配置样本](https://github.com/adm-cube-infra/Ayakaleaf-toolkit/tree/master/examples/adm-cube) 用于对照。迁移前请保管好原有凭据，样本中的秘密字段为空。
+
+### 候选版选择
+
+当前候选版为 `v0.1.0-rc.8`。升级前安排维护窗口，按恢复指南手动冷备。建议顺序如下。
 
 1. 在每份 Toolkit 目录中选择同一候选版。管理端先执行 `bin/plan`、`bin/up`，检查认证和门户。
 2. 在 Usage 所在主机运行 `bin/plan` 和 `bin/up` 完成数据库迁移，检查历史报表和节点来源。旧采集器可以继续写入旧格式。请勿先启用新版采集器。
@@ -98,7 +109,7 @@ docker compose -p cube-bmc-radius ps -a
 
 ```bash
 bin/version
-bin/select-version v0.1.0-rc.7
+bin/select-version v0.1.0-rc.8
 ```
 
 也可把参数换成 `latest` 选择最新版本（含候选版），或用 `stable` 仅选择正式版。没有匹配标签就停止。版本按主、次、补丁和候选序号的数值排序，同号正式版优先。建议先在管理机确定完整标签，再在其他实例选择相同标签。
