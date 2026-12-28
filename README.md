@@ -1,5 +1,18 @@
 # ADM Cube 平台文档
 
+## 按身份阅读图文手册
+
+| 我是 | 从这里开始 | 常用任务 |
+|---|---|---|
+| 普通成员 | [首次登录与日常使用](user-guide/README.md) | 修改密码、SSH、公钥、写作、API 密钥、查用量和退出会话 |
+| 业务应用管理员 | [站点与节点管理](application-admin-guide/README.md) | 维护台账来源、排查模型调用、核对论文站点角色 |
+| IAM 委派管理员 | [成员入组与离组](admin-guide/README.md) | 建号、授权预览、会话和归档 |
+| IAM 超级管理员 | [平台与跨服务管理](superadmin-guide/README.md) | 角色继承、全局策略、身份关联、证书及归档恢复 |
+
+图例来自 RC8 内网测试环境，采用桌面亮色界面。灰色遮挡用于隐藏账号、地址和配置。实例名称、数据和可见菜单随部署与权限而变化。
+
+## 平台与部署
+
 [Toolkit 统一部署](https://github.com/adm-cube-infra/Toolkit/blob/main/Deploy.md) · [GHCR 镜像发布与回滚](deployment/ghcr.md) · [双架构镜像锁](deployment/images.lock)
 
 [换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点联合验收](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [开发待办](TODO.md)
