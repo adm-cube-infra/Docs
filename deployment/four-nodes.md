@@ -55,7 +55,7 @@ bash Docs/deployment/tools/01-checkout.sh /root/lab/src
 bash Docs/deployment/tools/02-check.sh before
 ```
 
-若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/50356a138ba18357bcf2329a45efb4197c9714c3)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
+若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/b5ee4e0fbe1c1f891f8823c834d09cc4b99da6cb)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
 
 [下载工具](tools/01-checkout.sh)按 [versions.lock](versions.lock) 获取七个组件的完整提交号并核验 HEAD，使用 detached HEAD。Docs 行仅记录验收时阅读的文档版本。组件指南中下载到上述已有目录的 git clone 行跳过，继续执行配置和构建步骤。独立构建机仍需准备源码，见第 7 节。
 
@@ -81,7 +81,7 @@ for n in c1 c2 c3; do test -s "/root/lab/inventory/$n" || echo "missing $n"; don
 
 ## 4. Portal
 
-在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/e41a98bae415c18e79c8e5e5745c115701d86df3/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
+在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/b2805ccf6c71aa2b02c9d98ae08c1499a16e1ed4/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
 
 ```bash
 bash /root/Docs/deployment/tools/02-check.sh portal
@@ -129,9 +129,9 @@ export CUBE_BUILD="$HOME/cube-build-src"
 bash Docs/deployment/tools/01-checkout.sh "$CUBE_BUILD" AI Ayakaleaf
 ```
 
-**AI** 按 [AI 第 1 至 3 节](https://github.com/adm-cube-infra/AI/blob/ce470bd08df16650de844a034446fe30d13f7578/Deploy.md) 登记实例并安装接收端。第 2 节选择一种构建方式。本次使用方式二交叉编译 amd64，回 M 后核对镜像与源码提交。完成首次初始化、独立恢复管理员和身份关联服务，再启用和授权。成员生成测试 Key，对 /v1/models 分别验证匿名 401 和持 Key 200。模型调用还需要可用渠道和额度。
+**AI** 按 [AI 第 1 至 3 节](https://github.com/adm-cube-infra/AI/blob/3ac6fe25c0f3a1b9ebc5f712749cd7b90dd31174/Deploy.md) 登记实例并安装接收端。第 2 节选择一种构建方式。本次使用方式二交叉编译 amd64，回 M 后核对镜像与源码提交。完成首次初始化、独立恢复管理员和身份关联服务，再启用和授权。成员生成测试 Key，对 /v1/models 分别验证匿名 401 和持 Key 200。模型调用还需要可用渠道和额度。
 
-**Ayakaleaf** 按 [Ayakaleaf 方式一](https://github.com/adm-cube-infra/Ayakaleaf/blob/e0517a28877c3e9be180a8122e04cf3b7aa1bf5a/Deploy.md) 从 cube-server-pro 构建 Web 和 Git Bridge。准备指南指定的上游运行环境和前端工具链。配置实例、MongoDB、Redis、Web、Git Bridge 与身份关联服务。启用授权后用成员创建项目，保存一段可辨认的注释，生成 Git Token，按页面地址克隆并核对文件。独立验收编译服务时另做 PDF 编译测试。
+**Ayakaleaf** 按 [Ayakaleaf 方式一](https://github.com/adm-cube-infra/Ayakaleaf/blob/d7eee8e820789c2080b4126161763b5ce0d682ad/Deploy.md) 从 cube-server-pro 构建 Web 和 Git Bridge。准备指南指定的上游运行环境和前端工具链。配置实例、MongoDB、Redis、Web、Git Bridge 与身份关联服务。启用授权后用成员创建项目，保存一段可辨认的注释，生成 Git Token，按页面地址克隆并核对文件。独立验收编译服务时另做 PDF 编译测试。
 
 ## 8. BMC
 

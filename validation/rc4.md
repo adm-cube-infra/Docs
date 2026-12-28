@@ -1,6 +1,6 @@
 # RC4 四机独立部署验收
 
-[版本锁](../deployment/versions.lock) · [换机演练](toolkit.md) · [手动恢复](../operations/reinstall.md)
+[RC4 版本锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.4/versions.lock) · [后续修复](rc6.md) · [换机演练](toolkit.md) · [手动恢复](../operations/reinstall.md)
 
 独立验收员使用组织公开仓库和 [Toolkit v0.1.0-rc.4](https://github.com/adm-cube-infra/Toolkit/tree/v0.1.0-rc.4)，在四台 Debian 13 AMD64 空白虚拟机上从头部署。管理机承载认证、门户和 RADIUS，业务机分别安装 Usage、AI 和 Overleaf。两台计算节点保留原有本地用户。此轮与开发工作树的换机恢复测试分开执行。
 

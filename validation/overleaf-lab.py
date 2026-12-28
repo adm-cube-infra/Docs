@@ -1,4 +1,4 @@
-"""Disposable, network-isolated RC4 test fixture. Run only in a new Overleaf Toolkit."""
+"""Disposable, network-isolated RC4–RC6 test fixture. Run only in a new Overleaf Toolkit."""
 import os
 from pathlib import Path
 import sys
@@ -9,8 +9,8 @@ root = Path.cwd()
 os.umask(0o077)
 if os.getuid() or sys.argv[1:] != ["--isolated-empty-lab"]:
     sys.exit("仅用于已隔离的全新验收环境")
-if (root / "version").read_text().strip() != "v0.1.0-rc.4":
-    sys.exit("仅适配 Toolkit v0.1.0-rc.4")
+if (root / "version").read_text().strip() not in {"v0.1.0-rc.4", "v0.1.0-rc.5", "v0.1.0-rc.6"}:
+    sys.exit("仅适配 Toolkit v0.1.0-rc.4 至 v0.1.0-rc.6")
 sys.path.insert(0, str(root / "lib"))
 import main
 import web
