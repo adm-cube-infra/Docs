@@ -6,7 +6,7 @@
 
 首次部署建议按 [Toolkit 操作流程](toolkit.md) 安装。希望手工维护各个组件时，按[四节点手册](four-nodes.md)逐步执行。若已有门户，直接阅读下方目标模块及相应仓库的升级说明。
 
-需要独立业务主机或混合架构时，参阅[拓扑与复测顺序](../validation/mixed-architecture.md)及各组件 Deploy.md。
+独立业务主机需能访问管理端。先在管理机完成门户和 SSO 部署，再逐个接入业务实例，最后按[验收清单](../validation/checklist.md)复核。
 
 ## 先建立管理入口
 

@@ -1,6 +1,6 @@
 # 四节点内网部署手册
 
-[在原目录升级](toolkit.md#在原目录升级) · [换 IP 操作手册](../operations/change-ip.md) · [部署导航](README.md) · [固定版本](versions.lock) · [逐项验收](../validation/checklist.md) · [对应的实测结果](../validation/operations.md)
+[在原目录升级](toolkit.md#在原目录升级) · [换 IP 操作手册](../operations/change-ip.md) · [部署导航](README.md) · [固定版本](versions.lock) · [逐项验收](../validation/checklist.md) · [RC8 验收范围](../validation/rc8.md)
 
 这条路线适合在一台新管理机上建立 Cube ID，接管两台有本地账号的计算节点，再添加一台新节点。每节的组件链接固定到本轮发布版本，安装命令在链接的 Deploy.md 中。逐节操作，先核对当前服务，再接入下一个。已有平台升级请从[组件指南](../README.md#组件与部署指南)进入对应的更新章节。
 
@@ -15,7 +15,7 @@ flowchart TD
   C -.可选采集.-> U
 ```
 
-本页组件链接指向当前候选版。AI、Usage、Ayakaleaf 可选[预构建镜像](ghcr.md)，镜像锁记录实际构建提交，源码锁还包含发布后补充的安装说明。历史图例及原四节点独立验收使用[上次提交清单](versions.previous.lock)。本次双架构验收使用[独立业务主机拓扑](../validation/mixed-architecture.md)。
+本页组件链接指向当前候选版。AI、Usage、Ayakaleaf 可选[预构建镜像](ghcr.md)，镜像锁记录实际构建提交，源码锁还包含发布后补充的安装说明。当前 ARM64 四机拓扑见[RC8 验收记录](../validation/rc8.md)。
 
 ## 1. 准备主机和解析
 
@@ -120,7 +120,7 @@ Web 站点统一先在 **应用管理** 登记内网 HTTPS 地址，将 **接入
 3. 重设本地管理密码，验证域名访问。成员登录计算节点产生实际活动后，核对采集快照、节点和 UID。需要共享既有用量时，在门户按节点核实归属后关联。对比个人汇总和明细。
 
 ## 7. AI 与 Ayakaleaf
-验收存量 Overleaf 账号时，请在首次启动前阅读[隔离环境演练](../validation/overleaf-lab.md)。常规新装无需此步骤。
+接管存量 Overleaf 账号前，请阅读[身份关联指南](../superadmin-guide/identity-mapping.md)。
 
 独立构建机可先克隆当前 Docs 并执行以下命令。以下示例从构建机上 Docs 的父目录开始。在两个组件的独立构建代码块中，将创建 repo 的 git clone 行分别替换为 `git clone --no-local "$CUBE_BUILD/AI" repo` 和 `git clone --no-local "$CUBE_BUILD/Ayakaleaf" repo`。其余归档、构建、传输和镜像校验按对应指南执行。
 

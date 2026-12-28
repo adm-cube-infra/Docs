@@ -27,7 +27,7 @@
 
 ## 轮换期间的验证与分发回执
 
-[查看门户回执示例](../deployment/images/receipt.png) · [独立部署实测结果](../validation/git-install.md#证书轮换)
+[查看门户回执示例](../deployment/images/receipt.png)
 
 在门户的证书管理中展开“验证与分发回执”。轮换串行执行。系统按实例列出最近一次轮换的检查项和旧公钥的到期时间。失败时先检查具体服务和网络，再查看日志。
 

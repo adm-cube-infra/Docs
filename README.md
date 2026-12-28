@@ -1,25 +1,25 @@
 # ADM Cube 平台文档
 
-[Toolkit 统一部署](deployment/toolkit.md) · [双架构部署实测](validation/toolkit.md) · [GHCR 镜像发布与回滚](deployment/ghcr.md) · [双架构镜像锁](deployment/images.lock)
+[Toolkit 统一部署](deployment/toolkit.md) · [GHCR 镜像发布与回滚](deployment/ghcr.md) · [双架构镜像锁](deployment/images.lock)
 
-[换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点部署](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [独立部署结果](validation/operations.md) · [开发待办](TODO.md)
+[换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点部署](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [开发待办](TODO.md)
 
-[混合架构与独立 Web 主机验收](validation/mixed-architecture.md) · [实例 UUID 与多网卡验收](validation/instances.md) · [账号、凭据与地址变更](superadmin-guide/changes.md)
+[账号、凭据与地址变更](superadmin-guide/changes.md)
 
 ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论文协作站点。成员从个人中心进入已获授权的服务。管理员可以逐个接入现有服务器，保留原账号的文件归属。
 
 ## 安装与验收
 
-[RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md) · [RC7 · ARM64 统计和运行维护验收](validation/rc7.md) · [RC6 升级与登录、密钥验收](validation/rc6.md) · [RC4 四机独立部署验收](validation/rc4.md)
+[RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md)
 
 [手动冷备与系统重装](operations/reinstall.md) · [主机地址变更](operations/change-ip.md)
 
 | 目标 | 阅读顺序 |
 |---|---|
 | 首次搭建 | [选择模块](deployment/README.md) → [Toolkit](deployment/toolkit.md) 或 [手工部署](deployment/four-nodes.md) → [逐项验收](validation/checklist.md) |
-| 复现已验证版本 | [提交清单](deployment/versions.lock) · [下载工具](deployment/tools/01-checkout.sh) · [从 Git 独立部署结果](validation/operations.md) |
+| 复现已验证版本 | [提交清单](deployment/versions.lock) · [下载工具](deployment/tools/01-checkout.sh) |
 | 中断后继续 | [首装排查](operations/installation.md) · [本机只读检查](deployment/tools/02-check.sh) |
-| 评估存量账号迁移 | [历史迁移及撤权回归](validation/internal-regression.md) · [身份关联](superadmin-guide/identity-mapping.md) |
+| 评估存量账号迁移 | [身份关联](superadmin-guide/identity-mapping.md) |
 
 ## 按任务查找
 

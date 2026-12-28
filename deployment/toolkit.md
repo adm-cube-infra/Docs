@@ -1,6 +1,6 @@
 # Toolkit 部署与卸载
 
-[部署导航](README.md) · [双架构内网验收](../validation/toolkit.md) · [开发待办](../TODO.md)
+[部署导航](README.md) · [ARM64 内网验收](../validation/rc8.md) · [开发待办](../TODO.md)
 
 [Toolkit 仓库](https://github.com/adm-cube-infra/Toolkit) · [管理端](https://github.com/adm-cube-infra/Toolkit/blob/main/Management.md) · [计算节点](https://github.com/adm-cube-infra/Toolkit/blob/main/Compute.md) · [业务机](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md)
 

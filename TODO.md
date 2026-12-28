@@ -1,8 +1,8 @@
 # ADM Cube 待办
 
-[文档导航](README.md) · [历次验证](validation/rc7.md) · [平台设计](architecture/platform-design.md)
+[文档导航](README.md) · [当前验收](validation/rc8.md) · [平台设计](architecture/platform-design.md)
 
-这里只保留尚未核验的边界和需要现场条件的事项。试验环境的成功记录见各版本验收文档。
+这里只保留尚未核验的边界和需要现场条件的事项。试验环境的成功记录见当前验收文档。
 
 ## 实例与历史数据
 
