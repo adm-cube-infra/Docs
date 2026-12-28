@@ -2,6 +2,19 @@
 
 [部署导航](README.md) · [镜像锁](images.lock) · [切换工具](tools/ghcr.py)
 
+## RC8 镜像对照
+
+使用统一 Toolkit 时，按[版本选择](toolkit.md#候选版选择)切换整个实例。下表对应 [RC8 镜像锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.8/images.lock)。各组件独立编号，切勿将镜像标签统一改成 Toolkit 版本。绑定服务由锁定的 Portal 源码构建。
+
+| 镜像 | 版本 | 构建提交 |
+|---|---|---|
+| cube-ai | `v0.1.0-rc.7` | [c04ce331](https://github.com/adm-cube-infra/AI/commit/c04ce33110c024d2f3f27ae35179f81bca386eaf) |
+| cube-usage | `v0.1.0-rc.9` | [26cf4133](https://github.com/adm-cube-infra/Usage/commit/26cf41333f6dcbfb728ef02acd88baea4fe0331c) |
+| cube-ayakaleaf | `v0.1.0-rc.6` | [d7eee8e8](https://github.com/adm-cube-infra/Ayakaleaf/commit/d7eee8e820789c2080b4126161763b5ce0d682ad) |
+| cube-git-bridge | `v0.1.0-rc.6` | [d7eee8e8](https://github.com/adm-cube-infra/Ayakaleaf/commit/d7eee8e820789c2080b4126161763b5ce0d682ad) |
+
+以下切换工具仅用于手工维护的参考 Compose 项目。由 Toolkit 管理的实例请在外层目录操作，避免直接修改生成文件。
+
 ## 选择镜像
 
 每个镜像使用一个多架构索引。镜像锁每行依次记录带版本的索引引用和源码提交。部署时按 SHA256 索引拉取，Docker 自动选择目标架构。不要把某一平台的子摘要当成索引。首次安装参阅各仓库 Deploy.md，保留原来的数据库、绑定服务、OIDC 和接收程序安装步骤。
@@ -48,16 +61,4 @@ python3 /root/Docs/deployment/tools/ghcr.py rollback Usage
 
 ## 镜像保留
 
-每次发布后及每月检查一次。汇总所有环境的当前索引、回滚索引、在途部署、归档清单和本地备份引用。用 docker buildx imagetools inspect 递归核对索引依赖的子摘要。即使是临时标签或无标签版本，也可能仍由有效索引引用。保留全部引用和至少一套实测可回滚版本。仅对已确认不再引用的失败构建或过期版本，在包设置的版本列表中人工清理。删除后复查保留索引的匿名拉取。工作流无定时任务和自动删除权限。
-
-## v0.1.0-rc.1 发布记录
-
-| 组件 | 手动任务 | 构建提交 |
-|---|---|---|
-| AI | [运行记录](https://github.com/adm-cube-infra/AI/actions/runs/51608749566) | [3fa4f55](https://github.com/adm-cube-infra/AI/commit/3fa4f55f43afb23ede12b0b3e5a1ab4feb539074) |
-| Usage | [运行记录](https://github.com/adm-cube-infra/Usage/actions/runs/51608750016) | [dd3a391](https://github.com/adm-cube-infra/Usage/commit/dd3a391f408a689c7ed5e52b6a061ca79a7b7ddd) |
-| Ayakaleaf 与 Git Bridge | [运行记录](https://github.com/adm-cube-infra/Ayakaleaf/actions/runs/51608907826) | [b070814](https://github.com/adm-cube-infra/Ayakaleaf/commit/b0708148d63954e6e8154717479521862a03fe09) |
-
-首次 Ayakaleaf 构建遇到 ARM64 运行器未预设 Java 路径，改成显式安装 JDK 21 后重新构建。四个包均验证版本标签和完整提交号标签指向同一索引，使用未登录客户端读取两个平台的清单。每种架构的参考业务主机各使用空 Docker 凭据目录，按索引拉取，核对原生平台和源码标签。验证基于已有的两套异机测试环境，保留业务数据。独立版、真实外网、实体 GPU 和容器化 TeX 编译不在此次镜像验收范围内。
-
-两套环境对 AI、Usage 和 Ayakaleaf 分别执行 apply、rollback、apply。Ayakaleaf 与 Git Bridge 始终成组切换，应用启动期间状态接口可能暂时返回 502，等待就绪后再测试。检查台账历史汇总和新采集写入、有效 API Key 和匿名调用、原有 Overleaf 项目及 Git 令牌、跨站会话退出。回滚目标是业务主机保留的上一个本地构建版本。本次未执行数据库回退。
+每次发布后及每月检查一次。汇总所有环境的当前索引、回滚索引、在途部署、归档清单和本地备份引用。用 docker buildx imagetools inspect 递归核对索引依赖的子摘要。即使是临时标签或无标签版本，也可能仍由有效索引引用。保留全部有效引用。若仓库只保留当前版本，须自行保存回滚所需的旧镜像和部署文件，并检查可以离线读取。仅对已确认不再引用的失败构建或过期版本，在包设置的版本列表中人工清理。删除后复查保留索引的匿名拉取。工作流无定时任务和自动删除权限。

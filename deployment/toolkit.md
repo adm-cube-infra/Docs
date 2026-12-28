@@ -4,6 +4,12 @@
 
 [Toolkit 仓库](https://github.com/adm-cube-infra/Toolkit) · [管理端](https://github.com/adm-cube-infra/Toolkit/blob/main/Management.md) · [计算节点](https://github.com/adm-cube-infra/Toolkit/blob/main/Compute.md) · [业务机](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md)
 
+## 选择部署入口
+
+一份门户配置对应目标机上的一份 Toolkit。使用同一发行版本部署管理端和各实例，先执行 `bin/select-version v0.1.0-rc.8` 再初始化或放入配置。版本号与 YAML 的配置格式、GHCR 镜像标签分别管理。已部署的实例先阅读[升级准备](#overleaf-的内层工具与升级准备)。
+
+若访问 GitHub 需要代理，首次安装和后续更新时都要为运行命令的账号配置代理，包括在计算节点执行 `bin/collect` 时。管理端与站点内网地址应走直连。
+
 ## 实施与验收顺序
 
 1. 管理员先在目标机配好网络、软件源、时间、解析和应急账号。管理端与 Web 机预置 HTTPS 证书和私钥。默认路径是 `/etc/cube/tls/fullchain.pem` 和 `/etc/cube/tls/privkey.pem`。门户下载的配置只包含路径，不传输站点私钥。
@@ -101,7 +107,7 @@ RC8 由 Cube Toolkit 按 `versions.lock` 安装 [Ayakaleaf-toolkit](https://gith
 3. 各计算节点依次运行 `bin/plan`、`bin/up`，有台账的节点另执行 `bin/collect`。等满一个统计周期后检查报表、采集健康和队列。新版把有效全零的用户观测合并记录，保留质量和覆盖时长。回退到不支持覆盖表的旧 Web 会漏读这部分数据，跨版本恢复应使用配套冷备。
 4. AI、Overleaf 在各自目录执行 `bin/plan`、`bin/up`。核对各容器的日志轮转。AI 运行日志默认按 14 天、512 MiB 清理，历史用量和账单保留。
 
-从 RC4 开始，每份 Toolkit 的持久业务数据位于本目录的 `data/`。旧目录布局不能直接原地升级或导入，旧测试环境请重新部署。正式发布待实际部署后确认。当前 `stable` 没有可选版本。已记录旧 `v0.1.0` 的实验机不能原地降级到候选版，请使用全新实验机。
+从 RC4 开始，每份 Toolkit 的持久业务数据位于本目录的 `data/`。早于 RC4 的目录布局请重新部署。RC4 至 RC7 的 Overleaf 平铺目录按上方升级准备处理。正式发布待实际部署后确认。当前 `stable` 没有可选版本。已记录旧 `v0.1.0` 的实验机不能原地降级到候选版，请使用全新实验机。
 
 公网反代模板已修复原生管理后台跳转携带回源端口的问题。已有站点需按 [Portal 公网反代说明](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md#公网反代与发布)更新 Nginx 公网站点并重载。每个发行标签固定一套脚本、源码提交和镜像锁。根目录的 `version` 随 Git 标签切换，`config.yaml` 的 `version: 1` 仅描述配置格式。请勿手动改动版本文件来升级。
 
