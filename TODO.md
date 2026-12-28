@@ -33,6 +33,8 @@
 
 ## 第四阶段 · GitHub Actions 双架构构建与 GHCR 发布
 
+- [x] **单实例手动冷备与整组换机恢复**。见[恢复手册](operations/reinstall.md)及[实测](validation/toolkit.md)。
+
 - [x] **GitHub Actions 构建并发布到 GHCR**。覆盖 Cube AI（`main`）、Ayakaleaf（`cube-server-pro`）和 Usage（`cube-main`）。已复核免费额度与收费政策，禁用上游自动工作流，仅允许手动触发（`workflow_dispatch`）构建 `linux/amd64` 和 `linux/arm64`，以同一标签发布多架构镜像，分别验证两种主机自动拉取对应版本。公开镜像，验证匿名拉取，同时标注版本号和 Git 提交 SHA。部署清单锁定多架构镜像索引 digest，保留本地源码构建路径。更新各仓库部署手册，验证拉取、部署和回滚。按[镜像保留规则](deployment/ghcr.md#镜像保留)定期人工复核未引用镜像。
 
 ## 第五阶段 · 统一部署工具与 IAM 一键接入

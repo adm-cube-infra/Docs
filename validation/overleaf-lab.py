@@ -1,4 +1,4 @@
-"""Disposable, network-isolated RC3 test fixture. Run only in a new Overleaf Toolkit."""
+"""Disposable, network-isolated RC4 test fixture. Run only in a new Overleaf Toolkit."""
 import os
 from pathlib import Path
 import sys
@@ -9,8 +9,8 @@ root = Path.cwd()
 os.umask(0o077)
 if os.getuid() or sys.argv[1:] != ["--isolated-empty-lab"]:
     sys.exit("仅用于已隔离的全新验收环境")
-if (root / "version").read_text().strip() != "v0.1.0-rc.3":
-    sys.exit("仅适配 Toolkit v0.1.0-rc.3")
+if (root / "version").read_text().strip() != "v0.1.0-rc.4":
+    sys.exit("仅适配 Toolkit v0.1.0-rc.4")
 sys.path.insert(0, str(root / "lib"))
 import main
 import web
@@ -19,7 +19,7 @@ cfg = yaml.safe_load((root / "config.yaml").read_text())
 instance = main.canonical(cfg["instance"])
 flag = Path("/run") / ("cube-adopt-" + instance)
 if (main.ROOT != root or cfg["kind"] != "overleaf" or flag.exists()
-        or (main.STORE / instance).exists() or (root / "runtime/state.json").exists()):
+        or (root / "data").exists() or (root / "runtime/state.json").exists()):
     sys.exit("需要未部署的独立验收实例")
 original_proxy = web.proxy
 

@@ -10,6 +10,8 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 
 ## 安装与验收
 
+[手动冷备与系统重装](operations/reinstall.md) · [主机地址变更](operations/change-ip.md)
+
 | 目标 | 阅读顺序 |
 |---|---|
 | 首次搭建 | [选择模块](deployment/README.md) → [Toolkit](deployment/toolkit.md) 或 [手工部署](deployment/four-nodes.md) → [逐项验收](validation/checklist.md) |

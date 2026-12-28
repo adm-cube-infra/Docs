@@ -37,7 +37,7 @@ docker ps -a --filter "label=org.cube.instance=$uuid" --format '{{.Names}} {{.St
 |---|---|
 | 应用容器、Compose 网络、端口、systemd 单元、Nginx 站点文件 | 按实例登记归属，部署前检查冲突。只清理本实例创建且仍归本实例所有的资源 |
 | MySQL、PostgreSQL、MongoDB、Redis | 需要容器时各实例独立运行。即使使用同一引擎和版本，也只共享镜像层。数据库使用独立凭据、卷、备份与恢复流程 |
-| 实例数据 | 默认放在系统盘的 `/var/lib/cube/<实例 UUID>/`，按引擎分子目录。安装前核对实际挂载，不自动接管旧目录或已有数据库 |
+| 实例数据 | 放在对应 Toolkit 的 `data/`，按引擎分子目录。安装前核对实际挂载，不自动接管旧目录或已有数据库 |
 | Docker Engine、Nginx 本体、共享 HTTPS 证书、系统软件包、镜像缓存 | 属于宿主机，移除最后一个实例也不得删除 |
 | 外部数据库 | 后续可选支持。生命周期由管理员维护，Toolkit 不删除数据库、表、账号或外部数据卷 |
 
@@ -48,6 +48,7 @@ docker ps -a --filter "label=org.cube.instance=$uuid" --format '{{.Names}} {{.St
 | 命令 | 行为 |
 |---|---|
 | `bin/stop` | 只停止本实例服务，保留容器、配置、数据及凭据 |
+| `bin/backup`、`bin/restore`、`bin/rekey-hosts` | [系统重装恢复](https://github.com/adm-cube-infra/Toolkit/blob/main/Recovery.md)。同批停机后分别备份，管理端先恢复，必要时更新 SSH 主机信任，随后恢复业务和计算节点 |
 | `bin/remove` | 清理本实例容器、专属网络和系统集成配置。保留业务数据、恢复所需密钥、配置和资源归属记录 |
 | `bin/purge` | 仅限已卸载的 Web 服务。展示待删除资源及实际数据路径，二次确认并输入完整实例 UUID 后，才可删除本实例专属数据和凭据。不得删除共享资源或外部数据库 |
 
@@ -82,7 +83,7 @@ docker compose -p cube-bmc-radius ps -a
 
 ## 选择发行版本
 
-当前候选版为 `v0.1.0-rc.3`，支持将 Overleaf 独立管理员迁入本站的 Cube ID 授权。请同时更新管理端和 Overleaf 关联服务。旧测试发行及其标签已撤下，正式发布待实际部署后确认。当前 `stable` 没有可选版本。已记录旧 `v0.1.0` 的实验机不能原地降级到候选版，请使用全新实验机。
+当前候选版为 `v0.1.0-rc.4`，支持手动冷备、系统重装恢复及 SSH 主机密钥更换。从本版开始，每份 Toolkit 的持久业务数据位于本目录的 `data/`。旧目录布局不能直接原地升级或导入，旧测试环境请重新部署。正式发布待实际部署后确认。当前 `stable` 没有可选版本。已记录旧 `v0.1.0` 的实验机不能原地降级到候选版，请使用全新实验机。
 
 公网反代模板已修复原生管理后台跳转携带回源端口的问题。已有站点需按 [Portal 公网反代说明](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md#公网反代与发布)更新 Nginx 公网站点并重载。业务镜像沿用经过验收的原始摘要。每个发行标签固定一套脚本、源码提交和镜像锁。根目录的 `version` 随 Git 标签切换，`config.yaml` 的 `version: 1` 仅描述配置格式。请勿手动改动版本文件来升级。
 
@@ -90,7 +91,7 @@ docker compose -p cube-bmc-radius ps -a
 
 ```bash
 bin/version
-bin/select-version v0.1.0-rc.3
+bin/select-version v0.1.0-rc.4
 ```
 
 也可把参数换成 `latest` 选择最新版本（含候选版），或用 `stable` 仅选择正式版。没有匹配标签就停止。版本按主、次、补丁和候选序号的数值排序，同号正式版优先。建议先在管理机确定完整标签，再在其他实例选择相同标签。
@@ -122,7 +123,7 @@ bin/status
 - `config.yaml` 的 `version: 1` 表示配置格式。部署版本随 Toolkit 中的 `versions.lock`、`images.lock` 和部署脚本更新。普通升级无需改配置格式版本，也不要重新执行 `bin/init`。若自行选版，源码填完整提交，镜像同时锁定标签、摘要和构建提交。自行修改锁文件后须先处理与上游更新的差异。
 - `bin/plan` 显示本实例相关的提交、镜像和配置变化。它可能读取门户状态或填充源码缓存，不停止服务。预览与执行之间如有变化，以执行时检查为准。避免多人同时修改部署目录。
 - 先升级管理机，待健康检查通过后逐个升级业务实例和计算节点。计算节点软件更新需先在门户点 **进入维护** 和 **更新组件**，升级后确认启用。初次接入仍按原流程下载配置。
-- 有版本变化时安排维护窗口。工具会先冷备份并核验归档，更新通过后记录新版本。相同版本重复运行只启动和检查，Usage 还会同步采集来源。升级与来源同时变化时，请在升级成功后再运行一次 `bin/up`。
+- 有版本变化时安排维护窗口。请先手动冷备份并核验归档，更新通过后记录新版本。相同版本重复运行只启动和检查，Usage 还会同步采集来源。升级与来源同时变化时，请在升级成功后再运行一次 `bin/up`。
 - 自动恢复仅覆盖组件能够验证的范围。需要数据库降级、主机恢复或跨版本身份迁移时，按组件指南处理。冷备份包含敏感信息，原部署目录以外的 HTTPS 私钥、外部数据库和用户文件须单独备份。
 
 详细操作见 [管理机升级](https://github.com/adm-cube-infra/Toolkit/blob/main/Management.md#在役管理机升级)、[计算节点更新](https://github.com/adm-cube-infra/Toolkit/blob/main/Compute.md#在役更新) 和 [Web 更新](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md#在原目录更新版本)。
