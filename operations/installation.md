@@ -1,4 +1,6 @@
-# 首装中断后如何继续
+# 手动部署中断后如何继续
+
+本页针对手动部署的参考布局。使用统一工具时请查阅[Toolkit 故障排查](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/troubleshooting.md)。
 
 [部署手册](../deployment/four-nodes.md) · [验收单](../validation/checklist.md)
 

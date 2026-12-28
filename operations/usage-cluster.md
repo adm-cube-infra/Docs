@@ -16,9 +16,9 @@
 
 在管理页面新增或启用节点不会把采集器安装到机器上。
 
-**使用 Toolkit 时**，先在门户确认台账管理范围并等策略生效。在对应 Usage 目录执行 `bin/up`，再在相关 Compute 目录执行 `bin/collect`。增加或移除来源均需同步。若一台主机上有多个台账实例，逐个核对实例 UUID 和最新快照。
+**使用 Toolkit 时**，按[采集源同步流程](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/usage.md)处理范围变化。若同一主机有多个台账，逐个核对实例 UUID 和最新快照。
 
-**手工部署时**，第一批节点使用部署指南的初始化步骤。已有集群扩容时，保留原节点配置，执行 `python3 scripts/topology.py render` 和 `python3 scripts/topology.py prepare <节点标识>`，按指南重建 Web、启用新节点并执行核验。不要为扩容重复初始化整库。
+**手工部署时**，按[组件手册](https://github.com/adm-cube-infra/Usage/blob/cube-main/Deploy.md)扩容，保留已有数据和节点配置。
 
 IAM 超级管理员打开**授权管理 → 应用管理 → 目标 Usage → 管理范围**。待启用和已启用实例可以编辑。默认手动选择，可留空。选择“全部计算节点”会纳入后续接入的计算节点，管理节点和退役节点除外。选择范围不会安装采集器，也不会赋予成员 SSH 或 sudo。
 

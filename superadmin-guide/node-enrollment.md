@@ -18,7 +18,7 @@ Portal 在管理机内置管理节点身份。计算节点按需逐台登记，�
 ## 一次只接入一台
 
 1. 超级管理员打开**授权管理 → 计算节点接入**，填写标题和实际 IP，登记并签发一次性令牌。令牌有效期 20 分钟，使用时核对登记来源。
-2. 下载 config.yaml，安全复制到目标机独立的 [Toolkit](../deployment/toolkit.md) 目录，执行 `bin/up`。采用传统安装方式时，改为在目标节点的 root 终端执行门户提供的命令，按提示交互输入令牌。若页面命令仅完成预检，再执行 `python3 /root/cube-join.py --enroll`。不要把令牌放在脚本、命令行参数或截图中。
+2. 按[Toolkit 节点接入](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/compute.md)或[手动部署指南](https://github.com/adm-cube-infra/Compute/blob/main/Deploy.md)在目标机操作。不要把令牌放在脚本、命令行参数或截图中。
 3. 在节点本地执行 `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`，与门户显示的主机指纹对照。身份不符时停止确认。
 4. 等待安装和核验完成。待确认时仍占用接入名额，检查节点信息后选择“确认启用”，等待[策略已生效](../admin-guide/push.md)再接入下一台。
 5. 用 `systemctl is-active ssh sssd cube-agent cube-sessions.timer` 检查基础服务。分别确认应急入口、原本地账号、文件归属、存量任务和 Cube ID 登录。只授予 SSH 的普通成员不应获得完整 sudo。

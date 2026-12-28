@@ -4,7 +4,7 @@
 
 ## RC8 镜像对照
 
-使用统一 Toolkit 时，按[版本选择](toolkit.md#候选版选择)切换整个实例。下表对应 [RC8 镜像锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.8/images.lock)。各组件独立编号，切勿将镜像标签统一改成 Toolkit 版本。绑定服务由锁定的 Portal 源码构建。
+使用统一 Toolkit 时，按[版本选择](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/upgrade.md)切换整个实例。下表对应 [RC8 镜像锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.8/images.lock)。各组件独立编号，切勿将镜像标签统一改成 Toolkit 版本。绑定服务由锁定的 Portal 源码构建。
 
 | 镜像 | 版本 | 构建提交 |
 |---|---|---|

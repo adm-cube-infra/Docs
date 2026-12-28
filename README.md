@@ -1,8 +1,8 @@
 # ADM Cube 平台文档
 
-[Toolkit 统一部署](deployment/toolkit.md) · [GHCR 镜像发布与回滚](deployment/ghcr.md) · [双架构镜像锁](deployment/images.lock)
+[Toolkit 统一部署](https://github.com/adm-cube-infra/Toolkit/blob/main/Deploy.md) · [GHCR 镜像发布与回滚](deployment/ghcr.md) · [双架构镜像锁](deployment/images.lock)
 
-[换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点部署](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [开发待办](TODO.md)
+[换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点联合验收](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [开发待办](TODO.md)
 
 [账号、凭据与地址变更](superadmin-guide/changes.md)
 
@@ -12,11 +12,11 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 
 [RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md)
 
-[手动冷备与系统重装](operations/reinstall.md) · [主机地址变更](operations/change-ip.md)
+[冷备与恢复](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/backup-restore.md) · [恢复后联合验收](operations/reinstall.md) · [主机地址变更](operations/change-ip.md)
 
 | 目标 | 阅读顺序 |
 |---|---|
-| 首次搭建 | [选择模块](deployment/README.md) → [Toolkit](deployment/toolkit.md) 或 [手工部署](deployment/four-nodes.md) → [逐项验收](validation/checklist.md) |
+| 首次搭建 | [选择模块](deployment/README.md) → [Toolkit 统一部署](https://github.com/adm-cube-infra/Toolkit/blob/main/Deploy.md) 或 [组件手动部署](#组件与部署指南) → [逐项验收](validation/checklist.md) |
 | 复现已验证版本 | [提交清单](deployment/versions.lock) · [下载工具](deployment/tools/01-checkout.sh) |
 | 中断后继续 | [首装排查](operations/installation.md) · [本机只读检查](deployment/tools/02-check.sh) |
 | 评估存量账号迁移 | [身份关联](superadmin-guide/identity-mapping.md) |
@@ -38,7 +38,7 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 | 组件 | 用途 | 指南 |
 |---|---|---|
 | [SSO](https://github.com/adm-cube-infra/SSO/tree/main) | Cube ID 统一认证、LDAP 和登录主题 | [Deploy.md](https://github.com/adm-cube-infra/SSO/blob/main/Deploy.md) |
-| [Toolkit](https://github.com/adm-cube-infra/Toolkit) | 按实例部署、备份和卸载 | [管理端](https://github.com/adm-cube-infra/Toolkit/blob/main/Management.md) · [业务机](https://github.com/adm-cube-infra/Toolkit/blob/main/Web.md) · [计算节点](https://github.com/adm-cube-infra/Toolkit/blob/main/Compute.md) |
+| Toolkit | 统一部署和全生命周期维护 | [Toolkit 统一部署](https://github.com/adm-cube-infra/Toolkit/blob/main/Deploy.md) · [命令速查](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/commands.md) · [排查](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/troubleshooting.md) |
 | [Portal](https://github.com/adm-cube-infra/Portal/tree/main) | 个人中心、授权、身份关联与策略分发 | [Deploy.md](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md) |
 | [Compute](https://github.com/adm-cube-infra/Compute/tree/main) | 计算节点接入、SSH 与 sudo | [Deploy.md](https://github.com/adm-cube-infra/Compute/blob/main/Deploy.md) |
 | [BMC](https://github.com/adm-cube-infra/BMC/tree/main) | 按设备管理 RADIUS 权限 | [Deploy.md](https://github.com/adm-cube-infra/BMC/blob/main/Deploy.md) |
@@ -48,6 +48,6 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 
 ## 维护约定
 
-组件的安装命令、配置示例和升级步骤随各自源码维护。跨组件行为变化时，同步更新这里的手册、验收范围和[待办](TODO.md)。组件链接跟随维护分支。复现实验时使用[手册中的固定版本](deployment/versions.lock)。
+各组件的 Deploy.md 维护手动部署。Toolkit 管理的站点按其发行手册操作。Docs 维护平台设计、权限、用户和管理员手册、跨组件运维、验收与待办。维护分支会继续更新，复现验收时请使用[版本清单](deployment/versions.lock)。
 
 本站只保存可公开的通用说明。实际凭据、站点配置、业务数据和恢复备份由部署方另行保管。

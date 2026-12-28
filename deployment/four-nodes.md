@@ -1,8 +1,8 @@
-# 四节点内网部署手册
+# 四节点拓扑和联合验收
 
-[在原目录升级](toolkit.md#在原目录升级) · [换 IP 操作手册](../operations/change-ip.md) · [部署导航](README.md) · [固定版本](versions.lock) · [逐项验收](../validation/checklist.md) · [RC8 验收范围](../validation/rc8.md)
+[部署入口](README.md) · [手动部署指南](../README.md#组件与部署指南) · [权限矩阵](../admin-guide/iam-permissions.md) · [验收清单](../validation/checklist.md)
 
-这条路线适合在一台新管理机上建立 Cube ID，接管两台有本地账号的计算节点，再添加一台新节点。手工部署的命令见各组件维护分支的 Deploy.md。复现指定版本时，先按第 2 节检出锁定的源码。逐节操作，先核对当前服务，再接入下一个。已有平台升级请从[组件指南](../README.md#组件与部署指南)进入对应的更新章节。
+此示例按手动部署的参考拓扑组织检查。业务服务与管理端同机，C1、C2 有存量账号，C3 为新节点。若使用 M、W、C1、C2 的独立业务机拓扑，参阅[Toolkit 统一部署](https://github.com/adm-cube-infra/Toolkit/blob/main/Deploy.md)及 [RC8 验收结果](../validation/rc8.md)。手工布局的路径和检查脚本不能直接用于 Toolkit 实例。
 
 ```mermaid
 flowchart TD
@@ -14,8 +14,6 @@ flowchart TD
   P --> B[BMC]
   C -.可选采集.-> U
 ```
-
-本文示例把业务服务放在 M，第四台机器用作计算节点。若按 [RC8 验收拓扑](../validation/rc8.md) 部署，请将第四台机器用作独立业务机 W，按 [Toolkit 指南](toolkit.md) 接入各实例。AI、Usage 和 Ayakaleaf 可选[预构建镜像](ghcr.md)。部署代码以源码锁为准，镜像摘要和构建提交以镜像锁为准。
 
 ## 1. 准备主机和解析
 
@@ -55,9 +53,7 @@ bash Docs/deployment/tools/01-checkout.sh /root/lab/src
 bash Docs/deployment/tools/02-check.sh before
 ```
 
-若采用 [Toolkit 固定版本](https://github.com/adm-cube-infra/Toolkit/tree/v0.1.0-rc.8)，按[统一部署指南](toolkit.md)操作。在 Docs 根目录执行 `bash deployment/tools/01-checkout.sh /root/cube-kit Toolkit` 可将该版本检出至 /root/cube-kit/Toolkit。下文为手工部署路径，勿在同一实例上交替安装。
-
-[下载工具](tools/01-checkout.sh)按 [versions.lock](versions.lock) 获取七个组件的完整提交号并核验 HEAD，使用 detached HEAD。Docs 行仅记录验收时阅读的文档版本。组件指南中下载到上述已有目录的 git clone 行跳过，继续执行配置和构建步骤。独立构建机仍需准备源码，见第 7 节。
+[下载工具](tools/01-checkout.sh)按 [versions.lock](versions.lock) 获取验收时的七个组件，核验 HEAD 后处于分离状态。若已用此工具获取代码，各组件手册中指向同一目录的克隆命令无需重复执行。
 
 在每台计算节点执行下列命令，私下将输出分别保存到 M 的 /root/lab/inventory/c1、c2、c3。另存已有用户的 id、代表文件的 stat 和 sha256sum 结果，便于接入后复核。不要将清单提交到 Git。
 
@@ -71,17 +67,9 @@ cut -d: -f1,3 /etc/passwd /etc/group
 for n in c1 c2 c3; do test -s "/root/lab/inventory/$n" || echo "missing $n"; done
 ```
 
-## 3. SSO
+## 3. 统一认证和门户
 
-在 M 的同一 root 终端按 [SSO 第 1 至 3 节](https://github.com/adm-cube-infra/SSO/blob/main/Deploy.md) 依次写入 site、渲染配置、初始化数据库、安装登录主题、配置 LDAPS。断线后进入 /root/lab 并执行 `source ./site`，先检查已有文件和容器，避免重复生成密钥。
-
-- 等待数据库迁移完成，用独立浏览器打开 https://id-demo.internal.example.org/if/admin/ ，确认 akadmin 登录后能进入原生管理后台。
-- 使用指南给出的信任链与目录只读凭据做 LDAPS 查询，确认能读到 akadmin。若失败，检查 ID 名称、端口 636、内部 CA 及 LDAP 容器日志。
-- 只需统一认证时可以在这里收尾。完整安装保留 /root/lab 下的文件，继续下一节。
-
-## 4. Portal
-
-在 M 按 [Portal 第 1 至 5 节及内部证书验收](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md) 完成安装。先配置 SMTP，隔离实验可选本机测试收件箱。确认第 2 节保留了所有现存账号和组号，再创建第一名成员。已有 SSSD 配置和本地账号数据库的机器先检查冲突。确认配置中的本地应急用户名与实际可登录的账号相符，不能直接套用示例用户名。
+M 上先完成 [SSO 手动安装](https://github.com/adm-cube-infra/SSO/blob/main/Deploy.md)，核对浏览器登录、目录查询和证书信任。仅部署 SSO 时在此结束。完整平台随后在 M 按 [Portal 手册](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md) 安装，核对管理机与各节点的 UID、GID 清单和应急账号。
 
 ```bash
 bash /root/Docs/deployment/tools/02-check.sh portal
@@ -90,56 +78,28 @@ systemctl show -p Result cube-roles cube-enroll
 
 打开 https://portal-demo.internal.example.org/admin/ ，检查初始管理节点与 IAM。通过门户向测试邮箱发送验证码并创建普通成员。确认新 UID 未占用原账号，等待策略显示已生效。用新会话登录成员个人中心。接下来各模块都可独立选择。
 
-## 5. Compute
+## 4. 计算节点与台账
 
-按 [Compute 第 1、2 节](https://github.com/adm-cube-infra/Compute/blob/main/Deploy.md) 在 M 渲染模板、发布安装器。然后对每台节点完整执行第 3 节，一次接入一台。
+按 [Compute 手册](https://github.com/adm-cube-infra/Compute/blob/main/Deploy.md) 逐台安装，再按[节点管理](../superadmin-guide/node-enrollment.md)核对主机指纹、策略回执和原有文件归属。
 
-1. 超级管理员进入 **授权管理 → 计算节点接入**，填写名称和内网 IP。将页面给出的命令复制到对应机器，用 root 运行并按提示输入令牌。
-2. 在该机执行 `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`，与门户核对后确认启用。取消接入只撤销 IAM 记录。
-3. 从 Docs 目录将只读检查传到该节点执行，例如 `ssh root@192.0.2.11 bash -s -- compute < deployment/tools/02-check.sh`。保留应急会话，检查原账号登录及文件归属。
-4. 普通成员先测拒绝，再只授予 C1、C2 的 SSH 权限。两台应能登录且不能免密 sudo，C3 继续拒绝。用独立连接测试，避免复用已建立的 SSH 会话。
+1. 从 Docs 目录将只读检查传到该节点执行，例如 `ssh root@192.0.2.11 bash -s -- compute < deployment/tools/02-check.sh`。保留应急会话，检查原账号登录及文件归属。
+2. 普通成员先测拒绝，再只授予 C1、C2 的 SSH 权限。两台应能登录且不能免密 sudo，C3 继续拒绝。用独立连接测试，避免复用已建立的 SSH 会话。
 
 ![在门户填写节点名称与内网地址](images/enroll.png)
 
-## 6. Usage
-
-Web 站点统一先在 **应用管理** 登记内网 HTTPS 地址，将 **接入配置** 中完整 JSON 保存在 M 的对应路径，目录 0700、文件 0600。部署接收端和业务服务后，在门户启用实例，等待回执再授权。每个实例单独生成配置。
-
-| 实例 | 接入配置 | 同机接收端端口 |
-|---|---|---|
-| Usage | /root/lab/usage/access.json | 9446 |
-| AI | /root/lab/ai/access.json | 9444 |
-| Overleaf | /root/lab/ov/access.json | 9445 |
+按 [Usage 手册](https://github.com/adm-cube-infra/Usage/blob/cube-main/Deploy.md) 接入台账，核对 MySQL 挂载与节点来源。成员在授权节点产生实际活动后，确认采集快照更新、个人明细与集群汇总一致。历史用量按[身份关联指南](../superadmin-guide/identity-mapping.md)确认归属。
 
 ![登记台账应用并选择计算节点范围](images/web.png)
 
-按 [Usage 第 1 至 6 节](https://github.com/adm-cube-infra/Usage/blob/cube-main/Deploy.md) 操作。使用 cube-main。登记时选所需节点，勾选全部计算节点会覆盖后续新增节点。
+## 5. Web 服务与设备
 
-1. 在 M 初始化数据库和 Web，运行 `bash /root/Docs/deployment/tools/02-check.sh usage`，核对 MySQL 实际卷及挂载盘。参考路径为 /var/lib/adm-accounting/mysql。
-2. 已有节点时填写实际节点 ID、地址和预留组号。逐台交换采集公钥和独立凭据，配置转发和采集服务。没有节点时按指南空载启动，跳过空清单生成。
-3. 重设本地管理密码，验证域名访问。成员登录计算节点产生实际活动后，核对采集快照、节点和 UID。需要共享既有用量时，在门户按节点核实归属后关联。对比个人汇总和明细。
+| 服务 | 跨组件验证 |
+|---|---|
+| [Cube AI](https://github.com/adm-cube-infra/AI/blob/main/Deploy.md) | 统一登录、独立恢复账号和 API Key。已配置渠道时再验证模型调用、限流与计费。 |
+| [Overleaf](https://github.com/adm-cube-infra/Ayakaleaf/blob/cube-server-pro/Deploy.md) | 迁移前后对照工程所有者、分享与协作，复核 PDF 和 Git 访问。 |
+| [BMC](https://github.com/adm-cube-infra/BMC/blob/main/Deploy.md) | 以 C3 模拟 RADIUS 客户端时，分别记录授权和拒绝。实体设备的 KVM 及虚拟介质单独确认。 |
 
-## 7. AI 与 Ayakaleaf
-接管存量 Overleaf 账号前，请阅读[身份关联指南](../superadmin-guide/identity-mapping.md)。
-
-独立构建机可先克隆当前 Docs 并执行以下命令。以下示例从构建机上 Docs 的父目录开始。在两个组件的独立构建代码块中，将创建 repo 的 git clone 行分别替换为 `git clone --no-local "$CUBE_BUILD/AI" repo` 和 `git clone --no-local "$CUBE_BUILD/Ayakaleaf" repo`。其余归档、构建、传输和镜像校验按对应指南执行。
-
-```bash
-export CUBE_BUILD="$HOME/cube-build-src"
-bash Docs/deployment/tools/01-checkout.sh "$CUBE_BUILD" AI Ayakaleaf
-```
-
-**AI** 按 [AI 第 1 至 3 节](https://github.com/adm-cube-infra/AI/blob/main/Deploy.md) 登记实例并安装接收端。第 2 节选择一种构建方式。选择方式二时按目标机架构编译，回 M 后核对镜像与源码提交。完成首次初始化、独立恢复管理员和身份关联服务，再启用和授权。成员生成测试 Key，对 /v1/models 分别验证匿名 401 和持 Key 200。模型调用还需要可用渠道和额度。
-
-**Ayakaleaf** 按 [Ayakaleaf 方式一](https://github.com/adm-cube-infra/Ayakaleaf/blob/cube-server-pro/Deploy.md) 从 cube-server-pro 构建 Web 和 Git Bridge。准备指南指定的上游运行环境和前端工具链。配置实例、MongoDB、Redis、Web、Git Bridge 与身份关联服务。启用授权后用成员创建项目，保存一段可辨认的注释，生成 Git Token，按页面地址克隆并核对文件。独立验收编译服务时另做 PDF 编译测试。
-
-## 8. BMC
-
-在 M 按 [BMC 部署说明](https://github.com/adm-cube-infra/BMC/blob/main/Deploy.md) 配置并安装服务。先保留设备的本地管理员。空配置时无 RADIUS 监听。通过门户登记设备的真实源 IP，再把生成的服务器地址、端口和共享密钥填入设备。回门户确认启用，首台设备待确认期间会拒绝登录。仅在可信管理网内使用，核对 UDP 1812 来源限制。
-
-在隔离环境可用装有 freeradius-utils 的节点模拟客户端，按[设备接入指南](../superadmin-guide/bmc-integration.md)验证普通成员被拒、授权管理员后通过、撤销后再次被拒。模拟测试不能证明实体设备 KVM 和虚拟介质可用。
-
-## 9. 轮换与交接
+## 6. 轮换与交接
 
 先按[验收清单](../validation/checklist.md)记录基线、备份并确认应急登录。需要验证轮换时，在隔离环境由超级管理员进入 **授权管理 → 证书管理**。依次验证 MySQL 证书组、内部 HTTPS 与 LDAPS、内部 JWT、OIDC 默认签名及内部根 CA。每次等上一项完成后再继续。根 CA 会连带重签内部服务证书。异机 Web 先完成[一次性接入](../superadmin-guide/certificates.md)。
 
