@@ -15,7 +15,7 @@
 
 [Toolkit 统一部署](https://github.com/adm-cube-infra/Toolkit/blob/main/Deploy.md) · [GHCR 镜像发布与回滚](deployment/ghcr.md) · [双架构镜像锁](deployment/images.lock)
 
-[换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点联合验收](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [开发待办](TODO.md)
+[三机正式切换手册](deployment/three-hosts.md) · [换 IP 操作手册](operations/change-ip.md) · [组织主页](https://github.com/adm-cube-infra) · [平台设计](architecture/platform-design.md) · [四节点联合验收](deployment/four-nodes.md) · [验收清单](validation/checklist.md) · [开发待办](TODO.md)
 
 [账号、凭据与地址变更](superadmin-guide/changes.md)
 
@@ -23,7 +23,7 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 
 ## 安装与验收
 
-[RC14 · BMC 操作员与外网授权](validation/rc14.md) · [RC13 · 存量账号接入](validation/rc13.md) · [RC12 · 节点提示、撤权与外网入口](validation/rc12.md) · [RC11 · 独立数据库、双栈与异机恢复](validation/rc11.md) · [RC10 · 迁入、空机恢复与异机台账](validation/rc10.md) · [RC9 · 独立 Overleaf 迁入及镜像核验](validation/rc9.md) · [RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md)
+[RC14 · 三机全新部署与公网冗余](validation/rc14-three-hosts.md) · [RC14 · BMC 操作员与外网授权](validation/rc14.md) · [RC13 · 存量账号接入](validation/rc13.md) · [RC12 · 节点提示、撤权与外网入口](validation/rc12.md) · [RC11 · 独立数据库、双栈与异机恢复](validation/rc11.md) · [RC10 · 迁入、空机恢复与异机台账](validation/rc10.md) · [RC9 · 独立 Overleaf 迁入及镜像核验](validation/rc9.md) · [RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md)
 
 [冷备与恢复](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/backup-restore.md) · [恢复后联合验收](operations/reinstall.md) · [主机地址变更](operations/change-ip.md)
 

@@ -4,6 +4,7 @@
 
 | 场景 | 入口 |
 |---|---|
+| 管理端与业务同机，接入两台存量计算机 | [三机正式切换手册](three-hosts.md) · [RC14 演练](../validation/rc14-three-hosts.md) |
 | 首次建设完整平台，或已拿到门户签发的配置 | [Toolkit 统一部署](https://github.com/adm-cube-infra/Toolkit/blob/main/Deploy.md) · [主机准备](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/preparation.md) · [配置参考](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/configuration.md) |
 | 只运行身份认证 | [SSO 手动部署](https://github.com/adm-cube-infra/SSO/blob/main/Deploy.md) |
 | 直接管理各组件配置、源码或 Compose | [各组件手动部署](../README.md#组件与部署指南) · [手动部署故障定位](../operations/installation.md) |
