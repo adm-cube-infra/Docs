@@ -37,7 +37,7 @@ flowchart TD
 192.0.2.13 server3-demo.internal.example.org
 ```
 
-管理域名使用内部 CA 签发的证书，无需开放公网。生产环境使用内网 DNS，测试用 hosts。首次登记前按门户预告的完整 serverN 名称核对解析，后续换 IP 见[固定域名运行维护](../superadmin-guide/changes.md)。
+管理域名使用内部 CA 签发的证书，无需开放公网。生产环境使用内网 DNS，测试用 hosts。首次登记前按自选的节点域名核对解析，后续换 IP 见[固定域名运行维护](../superadmin-guide/changes.md)。
 
 在 M 设定的 site 文件中保持 M、LAN、IN、OUT、SUFFIX 一致。上述例子分别使用 192.0.2.10、192.0.2.0/24、internal.example.org、external.example.org、-demo。纯内网部署保留不同的外网占位域名，跳过 Cloudflare 章节。
 

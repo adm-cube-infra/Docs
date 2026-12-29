@@ -81,7 +81,7 @@ bin/status
 
 ## 四、统一开放
 
-先验证内网，再切外网，入口切换时仍保持维护限制。RC15 的公网设置由 [Portal 部署手册](https://github.com/adm-cube-infra/Portal/blob/1b76554159b912a808dd39ca604d810cfb3cf7d7/Deploy.md)补齐。使用 Toolkit 的实际安装路径、同一份已锁定源码和现有 UUID。不要重复部署管理端。
+先验证内网，再切外网，入口切换时仍保持维护限制。RC15 的公网设置由 [Portal 部署手册](https://github.com/adm-cube-infra/Portal/blob/ce0a16c47da12d3378009caea70a7d268800ded9/Deploy.md)补齐。使用 Toolkit 的实际安装路径、同一份已锁定源码和现有 UUID。不要重复部署管理端。
 
 - [ ] 核对内外网回调、登录退出、证书链、Nginx 及应用域名。切换旧站 A、AAAA、动态更新和 Tunnel 回源。缓存尚未过期时旧入口保持维护。检查公网客户端屏蔽内网解析后仍成功。
 - [ ] 认证流程避免 Access 循环。门户、Usage、AI 控制台、SSH 和 BMC 分别验证允许及拒绝。AI 仅模型 API 路径免 Access，仍须 Key。论文站保留站内认证及 Git。公网不转发内部接入、身份绑定或策略接口。逐项检查替代域名与其他身份源。
