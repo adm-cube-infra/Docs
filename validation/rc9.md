@@ -1,6 +1,6 @@
 # RC9 · ARM64 独立 Overleaf 迁入
 
-[部署步骤](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.9/docs/overleaf.md#独立站首次迁入) · [镜像对照](../deployment/ghcr.md) · [账号关联](../superadmin-guide/identity-mapping.md)
+[部署步骤](https://github.com/adm-cube-infra/Toolkit/blob/0054a130f41cd467d50c6c30f2cdf94140a15d8e/docs/overleaf.md#独立站首次迁入) · [镜像对照](../deployment/ghcr.md) · [账号关联](../superadmin-guide/identity-mapping.md)
 
 本轮在 ARM64 内网实验环境验证从独立站迁入的流程。[四节点全新部署](rc8.md)是上一轮的结果。下述迁移联调使用 RC9 开发代码及当时锁定的 RC6 论文站点镜像。发布时另行重建、核验镜像。两组验证范围分列如下。
 

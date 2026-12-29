@@ -1,6 +1,6 @@
 # 内网部署验收单
 
-[四节点手册](../deployment/four-nodes.md) · [当前验收范围](rc9.md) · [故障定位](../operations/installation.md)
+[四节点手册](../deployment/four-nodes.md) · [当前验收范围](rc10.md) · [故障定位](../operations/installation.md)
 
 复制到私有工单填写日期、执行人、组件提交、适用范围和结果。未安装的模块标注“不适用”，失败项记录时间、操作、预期、实际结果和脱敏日志位置。
 

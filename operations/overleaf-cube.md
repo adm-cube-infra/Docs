@@ -6,7 +6,7 @@
 
 ## 现有站点首次加入
 
-先迁站，再关联成员。参阅[独立站迁入与回退](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/overleaf.md#独立站首次迁入)。在门户登记 Overleaf 后，将配置交给目标机管理员。旧站停机后在新目录执行 `bin/migrate /旧站目录`，核对计划后运行 `bin/up`。确认原账号、项目和分享可用，再由 IAM 超级管理员逐个关联。保留一个独立应急管理员。
+先迁站，再关联成员。参阅[独立站迁入与回退](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/overleaf.md#独立站首次迁入)。在门户登记 Overleaf 后，将配置交给目标机管理员。先在新目录运行 `bin/migrate --check /旧站目录`。只保留了旧站的 `config` 和 `data` 时，也可直接指定冷副本的根目录。确认原站停机后执行 `bin/migrate /旧站目录`，核对计划后运行 `bin/up`。确认原账号、项目和分享可用，再由 IAM 超级管理员逐个关联。保留一个独立应急管理员。
 
 ## 登录和账号归属
 

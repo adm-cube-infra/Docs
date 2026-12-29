@@ -2,9 +2,9 @@
 
 [部署导航](README.md) · [镜像锁](images.lock) · [切换工具](tools/ghcr.py)
 
-## RC9 镜像对照
+## RC10 镜像对照
 
-使用统一 Toolkit 时，按[版本选择](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/upgrade.md)切换整个实例。下表对应 [RC9 镜像锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.9/images.lock)。各组件独立编号，切勿将镜像标签统一改成 Toolkit 版本。绑定服务由锁定的 Portal 源码构建。
+使用统一 Toolkit 时，按[版本选择](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/upgrade.md)切换整个实例。下表对应 [RC10 镜像锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.10/images.lock)。各组件独立编号，切勿将镜像标签统一改成 Toolkit 版本。绑定服务由锁定的 Portal 源码构建。
 
 | 镜像 | 版本 | 构建提交 |
 |---|---|---|
