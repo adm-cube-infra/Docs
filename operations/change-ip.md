@@ -2,6 +2,8 @@
 
 [文档首页](../README.md) · [固定版本部署](../deployment/four-nodes.md) · [计算节点接入](../superadmin-guide/node-enrollment.md) · [BMC](../superadmin-guide/bmc-integration.md)
 
+双栈站点的用户入口可同时发布 A 和 AAAA 记录。仅公网或内网 IPv6 地址变化时，更新对应 AAAA，等解析生效后以 `curl -6` 验证 HTTPS，并检查 SSH。内部回调、策略下发、主机信任与来源限制继续依赖固定 IPv4。不要将管理机内部地址改为只有 AAAA 的名称。
+
 适用于已安装地址检查服务、使用 DNS 模式的同一台机器。保持主机密钥、域名、业务实例和账号不变。以下示例地址均需替换。命令以 root 执行。
 
 已部署实例 UUID 与多网卡访问的环境，操作前后在门户核对原 UUID。仅为终端增加虚拟网络访问时，只改终端解析，保持管理网络的解析不变。管理机实际换 IP 时检查五类站点的内网监听地址与 `$cube_lan_address` 同时更新，并复核防火墙。
