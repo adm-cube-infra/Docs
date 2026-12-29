@@ -17,7 +17,7 @@ Portal 在管理机内置管理节点身份。计算节点按需逐台登记，�
 
 ## 一次只接入一台
 
-1. 超级管理员打开**授权管理 → 计算节点接入**，填写标题和实际 IP，登记并签发一次性令牌。令牌有效期 20 分钟，使用时核对登记来源。
+1. 超级管理员打开**授权管理 → 应用管理 → 计算节点接入**，填写标题和实际 IP，登记并签发一次性令牌。令牌有效期 20 分钟，使用时核对登记来源。
 2. 按[Toolkit 节点接入](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/compute.md)或[手动部署指南](https://github.com/adm-cube-infra/Compute/blob/main/Deploy.md)在目标机操作。不要把令牌放在脚本、命令行参数或截图中。
 3. 在节点本地执行 `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`，与门户显示的主机指纹对照。身份不符时停止确认。
 4. 等待安装和核验完成。待确认时仍占用接入名额，检查节点信息后选择“确认启用”，等待[策略已生效](../admin-guide/push.md)再接入下一台。
