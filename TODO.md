@@ -1,6 +1,6 @@
 # ADM Cube 待办
 
-[文档导航](README.md) · [当前验收](validation/rc12.md) · [平台设计](architecture/platform-design.md)
+[文档导航](README.md) · [当前验收](validation/rc13.md) · [平台设计](architecture/platform-design.md)
 
 这里记录下一轮开发、专项测试和现场验收事项。已通过的测试见当前验收文档。
 

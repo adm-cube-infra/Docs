@@ -4,7 +4,7 @@
 
 ## RC11 镜像对照
 
-使用统一 Toolkit 时，按[版本选择](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/upgrade.md)切换整个实例。下表对应 [RC12 镜像锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.12/images.lock)。各组件独立编号，切勿将镜像标签统一改成 Toolkit 版本。绑定服务由锁定的 Portal 源码构建。数据库镜像见[数据库锁](database.lock)。手动部署可自行选择数据库，镜像构建提交与仅补充文档的检出提交可能不同。
+使用统一 Toolkit 时，按[版本选择](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/upgrade.md)切换整个实例。下表对应 [RC13 镜像锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.13/images.lock)。各组件独立编号，切勿将镜像标签统一改成 Toolkit 版本。绑定服务由锁定的 Portal 源码构建。数据库镜像见[数据库锁](database.lock)。手动部署可自行选择数据库，镜像构建提交与仅补充文档的检出提交可能不同。
 
 | 镜像 | 版本 | 构建提交 |
 |---|---|---|
