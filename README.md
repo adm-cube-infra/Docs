@@ -23,7 +23,7 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 
 ## 安装与验收
 
-[RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md)
+[RC9 · 独立 Overleaf 迁入及镜像核验](validation/rc9.md) · [RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md)
 
 [冷备与恢复](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/backup-restore.md) · [恢复后联合验收](operations/reinstall.md) · [主机地址变更](operations/change-ip.md)
 

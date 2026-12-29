@@ -53,7 +53,7 @@ bash Docs/deployment/tools/01-checkout.sh /root/lab/src
 bash Docs/deployment/tools/02-check.sh before
 ```
 
-[下载工具](tools/01-checkout.sh)按 [versions.lock](versions.lock) 获取验收时的七个组件，核验 HEAD 后处于分离状态。若已用此工具获取代码，各组件手册中指向同一目录的克隆命令无需重复执行。
+[下载工具](tools/01-checkout.sh)按 [versions.lock](versions.lock) 获取当前候选版锁定的七个组件，核验 HEAD 后处于分离状态。若已用此工具获取代码，各组件手册中指向同一目录的克隆命令无需重复执行。预构建镜像以[当前镜像锁](images.lock)为准，源码提交内的旧版示例可能引用已清理的镜像。
 
 在每台计算节点执行下列命令，私下将输出分别保存到 M 的 /root/lab/inventory/c1、c2、c3。另存已有用户的 id、代表文件的 stat 和 sha256sum 结果，便于接入后复核。不要将清单提交到 Git。
 

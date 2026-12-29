@@ -4,6 +4,10 @@
 
 使用 **cube-server-pro** 分支部署 Cube 集成。独立维护的 `server-pro` 分支不能替代它。每个站点分别保管数据、OIDC 客户端、接收端凭据和 `variables.env`。使用 Compose 或 Toolkit 均须匹配所选站点的配置。
 
+## 现有站点首次加入
+
+先迁站，再关联成员。参阅[独立站迁入与回退](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/overleaf.md#独立站首次迁入)。在门户登记 Overleaf 后，将配置交给目标机管理员。旧站停机后在新目录执行 `bin/migrate /旧站目录`，核对计划后运行 `bin/up`。确认原账号、项目和分享可用，再由 IAM 超级管理员逐个关联。保留一个独立应急管理员。
+
 ## 登录和账号归属
 
 门户进入 `/oidc/login`，回调地址为同站的 `/oidc/login/callback`。内外网访问分别回到原入口。全站可按外部协作需要免 Access，项目权限和站点登录仍然有效。公开自助注册、邀请协作和获准的 SSO 首次建号需分别核对。

@@ -3,7 +3,7 @@
 set -euo pipefail
 lock=$(dirname -- "$0")/../versions.lock
 if (( $# < 1 )); then
-  echo "usage: $0 NEW_DIRECTORY [SSO Portal Compute Usage AI Ayakaleaf BMC Toolkit]" >&2
+  echo "usage: $0 NEW_DIRECTORY [SSO Portal Compute Usage AI Ayakaleaf Ayakaleaf-toolkit BMC Toolkit]" >&2
   exit 2
 fi
 dest=$1
@@ -11,7 +11,7 @@ shift
 if (( $# == 0 )); then set -- SSO Portal Compute Usage AI Ayakaleaf BMC; fi
 for repo in "$@"; do
   case "$repo" in
-    SSO|Portal|Compute|Usage|AI|Ayakaleaf|BMC|Toolkit) ;;
+    SSO|Portal|Compute|Usage|AI|Ayakaleaf|Ayakaleaf-toolkit|BMC|Toolkit) ;;
     *) echo "Unknown component: $repo" >&2; exit 2 ;;
   esac
 done

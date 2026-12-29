@@ -1,6 +1,6 @@
 # RC8 · ARM64 四机内网验收
 
-[文档导航](../README.md) · [部署指南](https://github.com/adm-cube-infra/Toolkit/blob/main/Deploy.md) · [本轮版本清单](../deployment/versions.lock)
+[文档导航](../README.md) · [部署指南](https://github.com/adm-cube-infra/Toolkit/blob/main/Deploy.md) · [当时的版本清单](https://github.com/adm-cube-infra/Docs/blob/d147329bb53032eb0790916ce4e426098ac5af69/deployment/versions.lock)
 
 从 Debian 13 ARM64 母版重新完整克隆四台虚拟机，分别更新 machine-id 和 SSH 主机密钥。管理机部署门户、认证和 RADIUS，业务机部署 Usage、AI 和 Overleaf，另两台计算节点保留原有本地账号。使用内网解析和隔离收件箱。六份 Cube Toolkit 均来自提交 `11e4b3c`，内层 Ayakaleaf-toolkit 锁定 `a88cbd9`。本轮只覆盖内网。
 

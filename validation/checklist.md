@@ -1,6 +1,6 @@
 # 内网部署验收单
 
-[四节点手册](../deployment/four-nodes.md) · [当前验收范围](rc8.md) · [故障定位](../operations/installation.md)
+[四节点手册](../deployment/four-nodes.md) · [当前验收范围](rc9.md) · [故障定位](../operations/installation.md)
 
 复制到私有工单填写日期、执行人、组件提交、适用范围和结果。未安装的模块标注“不适用”，失败项记录时间、操作、预期、实际结果和脱敏日志位置。
 
@@ -45,6 +45,12 @@
 - [ ] 逐台检查内网域名、解析、主机密钥与来源限制，核对登录授权、采集和文件 UID。
 
 - [ ] 使用隔离账号对比维护和真实撤权。维护中拒绝访问，恢复后原 AI Key 和 Git Token 可用。撤权再授权后旧凭据持续失效，检查项目保留情况并清理测试凭据。
+
+## 独立 Overleaf 迁入
+
+- [ ] 停止旧站并保留可回退的原目录。按[迁入手册](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/overleaf.md#独立站首次迁入)先复制，再执行首次启动。核对门户 UUID、主机指纹和实例状态。
+- [ ] 关联前用原账号复查工程 URL、源码、协作写入、重新编译、Git HEAD、有效令牌和已撤销令牌。
+- [ ] 关联后用 Cube ID 打开同一工程。确认原密码和旧 Git 令牌失效，管理员来源显示 Cube ID，未关联的协作者仍能工作。
 
 ## 固定域名换 IP
 
