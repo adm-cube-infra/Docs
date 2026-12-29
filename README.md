@@ -23,7 +23,7 @@ ADM Cube 通过 Cube ID 连接计算节点、资源台账、模型网关和论�
 
 ## 安装与验收
 
-[RC13 · 存量账号接入](validation/rc13.md) · [RC12 · 节点提示、撤权与外网入口](validation/rc12.md) · [RC11 · 独立数据库、双栈与异机恢复](validation/rc11.md) · [RC10 · 迁入、空机恢复与异机台账](validation/rc10.md) · [RC9 · 独立 Overleaf 迁入及镜像核验](validation/rc9.md) · [RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md)
+[RC14 · BMC 操作员与外网授权](validation/rc14.md) · [RC13 · 存量账号接入](validation/rc13.md) · [RC12 · 节点提示、撤权与外网入口](validation/rc12.md) · [RC11 · 独立数据库、双栈与异机恢复](validation/rc11.md) · [RC10 · 迁入、空机恢复与异机台账](validation/rc10.md) · [RC9 · 独立 Overleaf 迁入及镜像核验](validation/rc9.md) · [RC8 · ARM64 全新部署与 Overleaf 内层工具验收](validation/rc8.md)
 
 [冷备与恢复](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/backup-restore.md) · [恢复后联合验收](operations/reinstall.md) · [主机地址变更](operations/change-ip.md)
 

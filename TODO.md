@@ -1,6 +1,6 @@
 # ADM Cube 待办
 
-[文档导航](README.md) · [当前验收](validation/rc13.md) · [平台设计](architecture/platform-design.md)
+[文档导航](README.md) · [当前验收](validation/rc14.md) · [平台设计](architecture/platform-design.md)
 
 这里记录下一轮开发、专项测试和现场验收事项。已通过的测试见当前验收文档。
 
@@ -8,7 +8,7 @@
 
 - [ ] RC12 已验证测试门户。上线时在实际拓扑逐个确认内外网域名、证书、反代、来源限制和 Cloudflare Access 登录与撤权。公网入口不得转发内部策略接口。
 - [ ] 在实际 NVIDIA 和沐曦设备上对照进程、显存和报表，检查零值、未知值及用户退出后计量。按实际并发验证长区间查询和导出。
-- [ ] 实体 BMC 复核公网 KVM、虚拟介质、管理员授权与撤销后重新登录。
+- [ ] 实体 BMC 复核操作员 H=3 的电源控制、管理员 H=4 的配置权限、共享 KVM 和虚拟介质开关及降级、撤销后重新登录。
 
 ## 暂缓
 
