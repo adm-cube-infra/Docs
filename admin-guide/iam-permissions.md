@@ -1,6 +1,6 @@
 # Cube IAM 权限与服务管理对照表
 
-[文档导航](../README.md) · [角色与策略](roles.md) · [应用接入](../deployment/cube-access.md)
+[文档导航](../README.md) · [授权管理](roles.md) · [应用接入](../deployment/cube-access.md)
 
 权限按实际登记的实例展开。表中一行代表一种应用。每增加一个站点或节点，授权管理都会为它单独列出相应权限。请先选对实例，再看账号的**生效预览**。
 

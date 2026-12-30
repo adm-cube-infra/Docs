@@ -76,7 +76,7 @@ bash /root/Docs/deployment/tools/02-check.sh portal
 systemctl show -p Result cube-roles cube-enroll
 ```
 
-打开 https://portal-demo.internal.example.org/admin/ ，检查初始管理节点与 IAM。通过门户向测试邮箱发送验证码并创建普通成员。确认新 UID 未占用原账号，等待策略显示已生效。用新会话登录成员个人中心。接下来各模块都可独立选择。
+打开 https://portal-demo.internal.example.org/admin/ ，检查初始管理节点与 IAM。核对测试邮箱后在门户创建普通成员，改邮箱时再验证新地址。确认新 UID 未占用原账号，等待策略显示已生效。用新会话登录成员个人中心。接下来各模块都可独立选择。
 
 ## 4. 计算节点与台账
 

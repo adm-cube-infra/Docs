@@ -1,8 +1,8 @@
 # ADM Cube 待办
 
-[文档导航](README.md) · [当前验收](validation/rc14-three-hosts.md) · [正式切换](deployment/three-hosts.md) · [平台设计](architecture/platform-design.md)
+[文档导航](README.md) · [三机演练](validation/rc14-three-hosts.md) · [正式切换](deployment/three-hosts.md) · [平台设计](architecture/platform-design.md)
 
-这里记录下一轮开发、专项测试和现场验收事项。已通过的测试见当前验收文档。
+这里记录下一轮开发、专项测试和现场验收事项。已通过的测试见三机演练文档。
 
 ## 现场验收
 
@@ -13,6 +13,8 @@
 - [ ] 实体 BMC 复核操作员 H=3 的电源控制、管理员 H=4 的配置权限、共享 KVM 和虚拟介质开关及降级、撤销后重新登录。
 
 ## 暂缓
+
+- [ ] 登录连续失败后再显示验证码，正常登录时不显示。
 
 - [ ] [BMC 管理节点故障时的外网应急访问](superadmin-guide/bmc-integration.md#外网访问方案)。待有独立入口后评估。
 - [ ] 双管理节点高可用。具备备用设备后评估内网入口切换、数据库复制和切换演练。

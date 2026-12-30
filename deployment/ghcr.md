@@ -2,16 +2,16 @@
 
 [部署导航](README.md) · [镜像锁](images.lock) · [切换工具](tools/ghcr.py)
 
-## RC15 镜像对照
+## RC16 镜像对照
 
-使用统一 Toolkit 时，按[版本选择](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/upgrade.md)切换整个实例。下表对应 [RC15 镜像锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.15/images.lock)。各组件独立编号，切勿将镜像标签统一改成 Toolkit 版本。绑定服务由锁定的 Portal 源码构建。数据库镜像见[数据库锁](database.lock)。手动部署可自行选择数据库，镜像构建提交与仅补充文档的检出提交可能不同。
+使用统一 Toolkit 时，按[版本选择](https://github.com/adm-cube-infra/Toolkit/blob/main/docs/upgrade.md)切换整个实例。下表对应 [RC16 镜像锁](https://github.com/adm-cube-infra/Toolkit/blob/v0.1.0-rc.16/images.lock)。各组件独立编号，切勿将镜像标签统一改成 Toolkit 版本。绑定服务由锁定的 Portal 源码构建。数据库镜像见[数据库锁](database.lock)。手动部署可自行选择数据库，镜像构建提交与仅补充文档的检出提交可能不同。
 
 | 镜像 | 版本 | 构建提交 |
 |---|---|---|
-| cube-ai | `v0.1.0-rc.11` | [f6694d4c](https://github.com/adm-cube-infra/AI/commit/f6694d4c5e01a305ee30e8b579a30473793b4a5b) |
-| cube-usage | `v0.1.0-rc.15` | [4285de27](https://github.com/adm-cube-infra/Usage/commit/4285de27aebc3edb06f7e6947f2475a93206ff74) |
-| cube-ayakaleaf | `v0.1.0-rc.15` | [037ca0d2](https://github.com/adm-cube-infra/Ayakaleaf/commit/037ca0d28d0fe48062413d673f2fdb6cf5c89faa) |
-| cube-git-bridge | `v0.1.0-rc.15` | [037ca0d2](https://github.com/adm-cube-infra/Ayakaleaf/commit/037ca0d28d0fe48062413d673f2fdb6cf5c89faa) |
+| cube-ai | `v0.1.0-rc.16` | [88d46940](https://github.com/adm-cube-infra/AI/commit/88d469403f0dea309f340a2dad0a5a12cbc5d969) |
+| cube-usage | `v0.1.0-rc.16` | [dc489387](https://github.com/adm-cube-infra/Usage/commit/dc4893874c42f1ea12b2af711ba1c0f2691f92b9) |
+| cube-ayakaleaf | `v0.1.0-rc.16` | [4de260fc](https://github.com/adm-cube-infra/Ayakaleaf/commit/4de260fc3b3101c40462485f60f9cc2a1c83f89c) |
+| cube-git-bridge | `v0.1.0-rc.16` | [4de260fc](https://github.com/adm-cube-infra/Ayakaleaf/commit/4de260fc3b3101c40462485f60f9cc2a1c83f89c) |
 
 以下切换工具仅用于手工维护的参考 Compose 项目。由 Toolkit 管理的实例请在外层目录操作，避免直接修改生成文件。
 
