@@ -85,7 +85,9 @@ systemctl show -p Result cube-roles cube-enroll
 1. 从 Docs 目录将只读检查传到该节点执行，例如 `ssh root@192.0.2.11 bash -s -- compute < deployment/tools/02-check.sh`。保留应急会话，检查原账号登录及文件归属。
 2. 普通成员先测拒绝，再只授予 C1、C2 的 SSH 权限。两台应能登录且不能免密 sudo，C3 继续拒绝。用独立连接测试，避免复用已建立的 SSH 会话。
 
-![在门户填写节点名称与内网地址](images/enroll.png)
+当前版本填写节点名称和完整内网域名，管理机负责解析。图中的旧版 IP 字段已取消。
+
+![早期登记界面示例](images/enroll.png)
 
 按 [Usage 手册](https://github.com/adm-cube-infra/Usage/blob/cube-main/Deploy.md) 接入台账，核对 MySQL 挂载与节点来源。成员在授权节点产生实际活动后，确认采集快照更新、个人明细与集群汇总一致。历史用量按[身份关联指南](../superadmin-guide/identity-mapping.md)确认归属。
 
